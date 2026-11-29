@@ -517,7 +517,7 @@ async function activatePregnancyMode() {
   const button = document.querySelector('#activatePregnancy'); button.disabled = true;
   try {
     const local = await persistTracking({ mode: 'pregnancy', last_period_date: document.querySelector('#pregnancyLastPeriod').value, cycle_resume_date: state.tracking.cycle_resume_date });
-    setModal(pregnancyModal, false); showToast(t(local ? 'trackingLocal' : 'trackingSaved'));
+    showToast(t(local ? 'trackingLocal' : 'trackingSaved'));
   } catch (failure) { showFormError(message, t('trackingSaveError')); }
   finally { button.disabled = false; }
 }
@@ -526,7 +526,7 @@ async function finishPregnancyMode() {
   const button = document.querySelector('#confirmEndPregnancy'); button.disabled = true;
   try {
     const local = await persistTracking({ mode: 'cycle', last_period_date: state.tracking.last_period_date, cycle_resume_date: dateKey(today) });
-    setModal(pregnancyModal, false); showToast(t(local ? 'trackingLocal' : 'trackingSaved'));
+    showToast(t(local ? 'trackingLocal' : 'trackingSaved'));
   } catch (failure) { showFormError(document.querySelector('#trackingMessage'), t('trackingSaveError')); }
   finally { button.disabled = false; }
 }
@@ -828,6 +828,8 @@ function setView(view) {
   document.querySelectorAll('[data-view]').forEach(function (button) {
     button.classList.toggle('active', button.dataset.view === view);
   });
+  const pregnancyNav = document.querySelector('#pregnancyNavButton');
+  if (pregnancyNav) pregnancyNav.classList.toggle('active', view === 'pregnancy');
 
   const titles = {
     home: t('navHome'),
@@ -836,7 +838,8 @@ function setView(view) {
     chat: t('navChat'),
     profile: t('navProfile'),
     log: t('dailyLog'),
-    history: t('navHistory')
+    history: t('navHistory'),
+    pregnancy: t('pregnancyMode')
   };
   document.querySelector('#pageTitle').textContent = titles[view];
   document.querySelectorAll('[data-view]').forEach(function (button) {
@@ -1966,6 +1969,7 @@ function deletePrivateNote() {
 }
 
 function openPregnancyMode() {
+  setView('pregnancy');
   const input = document.querySelector('#pregnancyLastPeriod');
   const latestPeriod = state.periods.slice().sort(function (a, b) {
     return b.start_date.localeCompare(a.start_date);
@@ -1981,7 +1985,7 @@ function openPregnancyMode() {
   document.querySelector('#pregnancyResult').hidden = true;
   document.querySelector('#pregnancyProgress').hidden = true;
   document.querySelector('#pregnancyBaby').hidden = true;
-  setModal(pregnancyModal, true, '#pregnancyLastPeriod');
+  document.querySelector('#pregnancyLastPeriod').focus();
   if (input.value) document.querySelector('#calculatePregnancy').click();
 }
 
@@ -2393,8 +2397,7 @@ function bindEvents() {
   });
   document.querySelector('#closePeriodModal').addEventListener('click', function () { setModal(periodModal, false); });
   document.querySelector('#closeCycleSettings').addEventListener('click', function () { setModal(cycleSettingsModal, false); });
-  document.querySelector('#closePregnancy').addEventListener('click', function () { setModal(pregnancyModal, false); });
-  [registerModal, loginModal, periodModal, cycleSettingsModal, pregnancyModal, document.querySelector('#privateNoteModal')].forEach(function (modal) {
+  [registerModal, loginModal, periodModal, cycleSettingsModal, document.querySelector('#privateNoteModal')].forEach(function (modal) {
     modal.addEventListener('click', function (event) {
       if (event.target === modal) setModal(modal, false);
     });
@@ -2406,7 +2409,6 @@ function bindEvents() {
       setModal(loginModal, false);
       setModal(periodModal, false);
       setModal(cycleSettingsModal, false);
-      setModal(pregnancyModal, false);
       setModal(document.querySelector('#privateNoteModal'), false);
       setModal(onboardingModal, false);
     }

@@ -247,7 +247,6 @@ const registerModal = document.querySelector('#registerModal');
 const loginModal = document.querySelector('#loginModal');
 const periodModal = document.querySelector('#periodModal');
 const cycleSettingsModal = document.querySelector('#cycleSettingsModal');
-const pregnancyModal = document.querySelector('#pregnancyModal');
 const onboardingModal = document.querySelector('#onboardingModal');
 const clearDataModal = document.querySelector('#clearDataModal');
 const ollamaBaseUrl = 'http://127.0.0.1:11434';
@@ -2317,13 +2316,7 @@ function bindEvents() {
     document.querySelector('#periodEnd').value = selection.end || selection.start;
     state.periodSelection = null; renderCalendar();
   });
-  pregnancyModal.addEventListener('keydown', function (event) {
-    if (event.key !== 'Tab') return;
-    const fields = Array.from(pregnancyModal.querySelectorAll('button:not([disabled]), input:not([disabled])')).filter(function (node) { return node.getClientRects().length; });
-    const first = fields[0]; const last = fields[fields.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  });
+
   document.querySelectorAll('[data-view]').forEach(function (button) {
     button.addEventListener('click', function () {
       setView(button.dataset.view);

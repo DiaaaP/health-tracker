@@ -2338,15 +2338,18 @@ function bindEvents() {
   document.querySelector('#profileButton').addEventListener('click', function () {
     setView('profile');
   });
+  const profileLanguageSelect = document.querySelector('#profileLanguageSelect');
   document.querySelector('#profileLanguageButton').addEventListener('click', function () {
-    const options = document.querySelector('#languageOptions');
-    options.hidden = !options.hidden;
+    profileLanguageSelect.value = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
+    if (typeof profileLanguageSelect.showPicker === 'function') {
+      try { profileLanguageSelect.showPicker(); } catch (error) { profileLanguageSelect.focus(); profileLanguageSelect.click(); }
+    } else {
+      profileLanguageSelect.focus();
+      profileLanguageSelect.click();
+    }
   });
-  document.querySelectorAll('[data-set-language]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      applyLanguage(button.dataset.setLanguage);
-      document.querySelector('#languageOptions').hidden = true;
-    });
+  profileLanguageSelect.addEventListener('change', function () {
+    applyLanguage(profileLanguageSelect.value);
   });
   document.querySelector('#notificationsButton').addEventListener('click', toggleNotifications);
   document.querySelector('#cycleSettingsButton').addEventListener('click', openCycleSettings);

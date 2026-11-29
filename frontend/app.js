@@ -2338,18 +2338,25 @@ function bindEvents() {
   document.querySelector('#profileButton').addEventListener('click', function () {
     setView('profile');
   });
-  const profileLanguageSelect = document.querySelector('#profileLanguageSelect');
-  document.querySelector('#profileLanguageButton').addEventListener('click', function () {
-    profileLanguageSelect.value = document.documentElement.lang === 'ru' ? 'ru' : 'kk';
-    if (typeof profileLanguageSelect.showPicker === 'function') {
-      try { profileLanguageSelect.showPicker(); } catch (error) { profileLanguageSelect.focus(); profileLanguageSelect.click(); }
-    } else {
-      profileLanguageSelect.focus();
-      profileLanguageSelect.click();
-    }
+  const profileLanguageButton = document.querySelector('#profileLanguageButton');
+  const profileLanguagePopup = document.querySelector('#profileLanguagePopup');
+  profileLanguageButton.addEventListener('click', function () {
+    const willOpen = profileLanguagePopup.hidden;
+    profileLanguagePopup.hidden = !willOpen;
+    profileLanguageButton.setAttribute('aria-expanded', String(willOpen));
   });
-  profileLanguageSelect.addEventListener('change', function () {
-    applyLanguage(profileLanguageSelect.value);
+  profileLanguagePopup.querySelectorAll('[data-profile-language]').forEach(function (option) {
+    option.addEventListener('click', function () {
+      applyLanguage(option.dataset.profileLanguage);
+      profileLanguagePopup.hidden = true;
+      profileLanguageButton.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('.language-setting-wrap')) {
+      profileLanguagePopup.hidden = true;
+      profileLanguageButton.setAttribute('aria-expanded', 'false');
+    }
   });
   document.querySelector('#notificationsButton').addEventListener('click', toggleNotifications);
   document.querySelector('#cycleSettingsButton').addEventListener('click', openCycleSettings);

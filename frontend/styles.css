@@ -2021,17 +2021,16 @@ button, textarea {
 }
 
 
-/* Explicit language selection in profile */
-.language-setting {
-  width: 100%; display: grid; grid-template-columns: 35px minmax(0, 1fr) auto;
-  gap: 11px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--line);
+
+/* Language chooser keeps the original profile settings row */
+.language-options {
+  display: flex; gap: 10px; padding: 10px 4px 14px 50px; border-bottom: 1px solid var(--line);
 }
-.language-setting > div { display: flex; flex-direction: column; }
-.language-setting small { color: var(--muted); margin-top: 3px; }
-.language-setting select {
-  max-width: 145px; padding: 9px 28px 9px 11px; border: 1px solid var(--line);
-  border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: .82rem;
-  cursor: pointer;
+.language-options[hidden] { display: none; }
+.language-options button {
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  padding: 9px 14px; font: inherit; font-size: .84rem; cursor: pointer;
 }
-.language-setting select:focus-visible { outline: 3px solid var(--lilac); outline-offset: 2px; }
-@media (max-width: 420px) { .language-setting { grid-template-columns: 28px minmax(0,1fr) auto; gap: 8px; } .language-setting select { max-width: 125px; } }
+.language-options button:hover, .language-options button:focus-visible {
+  border-color: var(--plum); color: var(--plum); outline: none;
+}

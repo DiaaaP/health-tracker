@@ -2022,15 +2022,12 @@ button, textarea {
 
 
 
-/* Language chooser keeps the original profile settings row */
-.language-options {
-  display: flex; gap: 10px; padding: 10px 4px 14px 50px; border-bottom: 1px solid var(--line);
-}
-.language-options[hidden] { display: none; }
-.language-options button {
-  border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
-  padding: 9px 14px; font: inherit; font-size: .84rem; cursor: pointer;
-}
-.language-options button:hover, .language-options button:focus-visible {
-  border-color: var(--plum); color: var(--plum); outline: none;
+/* Native language picker: the profile row stays visually unchanged. */
+.language-native-select {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
 }

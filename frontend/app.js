@@ -828,7 +828,7 @@ function setView(view) {
     button.classList.toggle('active', button.dataset.view === view);
   });
   const pregnancyNav = document.querySelector('#pregnancyNavButton');
-  if (pregnancyNav) pregnancyNav.classList.toggle('active', view === 'pregnancy');
+  if (pregnancyNav && pregnancyNav.classList) pregnancyNav.classList.toggle('active', view === 'pregnancy');
 
   const titles = {
     home: t('navHome'),

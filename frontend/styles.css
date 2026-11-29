@@ -2019,3 +2019,19 @@ button, textarea {
   #pregnancyView .hospital-card { align-items: flex-start; }
   #pregnancyView .hospital-card .hospital-map-link { font-size: .72rem; }
 }
+
+
+/* Explicit language selection in profile */
+.language-setting {
+  width: 100%; display: grid; grid-template-columns: 35px minmax(0, 1fr) auto;
+  gap: 11px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--line);
+}
+.language-setting > div { display: flex; flex-direction: column; }
+.language-setting small { color: var(--muted); margin-top: 3px; }
+.language-setting select {
+  max-width: 145px; padding: 9px 28px 9px 11px; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: .82rem;
+  cursor: pointer;
+}
+.language-setting select:focus-visible { outline: 3px solid var(--lilac); outline-offset: 2px; }
+@media (max-width: 420px) { .language-setting { grid-template-columns: 28px minmax(0,1fr) auto; gap: 8px; } .language-setting select { max-width: 125px; } }

@@ -2349,6 +2349,7 @@ function bindEvents() {
   document.querySelector('#cycleSettingsButton').addEventListener('click', openCycleSettings);
   document.querySelector('#pregnancyButton').addEventListener('click', openPregnancyMode);
   document.querySelector('#homePregnancyButton').addEventListener('click', openPregnancyMode);
+  document.querySelector('#pregnancyNavButton').addEventListener('click', openPregnancyMode);
   document.querySelector('#latePregnancyButton').addEventListener('click', openPregnancyMode);
   document.querySelector('#privateNoteButton').addEventListener('click', function () { openPrivateNoteEditor(selectedDateKey()); });
   document.querySelector('#closePrivateNote').addEventListener('click', function () { setModal(document.querySelector('#privateNoteModal'), false); });

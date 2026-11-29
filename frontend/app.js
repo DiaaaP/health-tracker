@@ -2813,5 +2813,4 @@ Object.assign(copy.kk, {
   document.querySelectorAll('.lang').forEach(function (button) {
     button.addEventListener('click', renderWeekInfo);
   });
-  document.querySelector('#profileLanguageButton').addEventListener('click', renderWeekInfo);
 })();

@@ -881,8 +881,6 @@ function applyLanguage(lang) {
     button.classList.toggle('active', button.dataset.lang === lang);
   });
 
-  const profileLanguageSelect = document.querySelector('#profileLanguageSelect');
-  if (profileLanguageSelect) profileLanguageSelect.value = lang;
   const locale = lang === 'kk' ? 'kk-KZ' : 'ru-RU';
   const todayText = formatDate(dateKey(today));
   document.querySelector('#todayLabel').textContent = (lang === 'kk' ? 'Бүгін • ' : 'Сегодня • ') + todayText;
@@ -2340,8 +2338,15 @@ function bindEvents() {
   document.querySelector('#profileButton').addEventListener('click', function () {
     setView('profile');
   });
-  document.querySelector('#profileLanguageSelect').addEventListener('change', function () {
-    applyLanguage(this.value);
+  document.querySelector('#profileLanguageButton').addEventListener('click', function () {
+    const options = document.querySelector('#languageOptions');
+    options.hidden = !options.hidden;
+  });
+  document.querySelectorAll('[data-set-language]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      applyLanguage(button.dataset.setLanguage);
+      document.querySelector('#languageOptions').hidden = true;
+    });
   });
   document.querySelector('#notificationsButton').addEventListener('click', toggleNotifications);
   document.querySelector('#cycleSettingsButton').addEventListener('click', openCycleSettings);

@@ -2686,7 +2686,6 @@ Object.assign(copy.kk, {
   document.querySelectorAll('.lang').forEach(function (button) {
     button.addEventListener('click', renderBabySize);
   });
-  document.querySelector('#profileLanguageButton').addEventListener('click', renderBabySize);
 })();
 /* ВСТАВИТЬ в самый конец app.js (после baby-size.js) */
 

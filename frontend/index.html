@@ -266,91 +266,8 @@
           <button class="primary-button full large" id="saveLog" type="button" data-i18n="saveToday">Бүгінгіні сақтау</button>
         </article>
       </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Мобильді навигация">
-      <button class="active" data-view="home" type="button"><svg class="ui-icon"><use href="#icon-home"></use></svg><b data-i18n="navHome">Басты</b></button>
-      <button data-view="calendar" type="button"><svg class="ui-icon"><use href="#icon-calendar"></use></svg><b data-i18n="navCalendar">Күнтізбе</b></button>
-      <button data-view="history" type="button"><svg class="ui-icon"><use href="#icon-calendar"></use></svg><b data-i18n="navHistory">История</b></button>
-      <button data-view="insights" type="button"><svg class="ui-icon"><use href="#icon-chart"></use></svg><b data-i18n="navInsights">Талдау</b></button>
-      <button data-view="chat" type="button"><svg class="ui-icon"><use href="#icon-spark"></use></svg><b data-i18n="navChat">AI чат</b></button>
-      <button data-view="profile" type="button"><svg class="ui-icon"><use href="#icon-user"></use></svg><b data-i18n="navProfile">Профиль</b></button>
-    </nav>
-  </div>
-
-  <div class="modal-backdrop" id="clearDataModal" hidden>
-    <section class="auth-modal" role="alertdialog" aria-modal="true" aria-labelledby="clearDataTitle" aria-describedby="clearDataDescription">
-      <h2 id="clearDataTitle" data-i18n="clearDataTitle">Очистить все данные?</h2>
-      <p class="modal-description" id="clearDataDescription" data-i18n="clearDataDescription">Все записи дневника и данные цикла, сохранённые на этом устройстве, будут удалены. Это действие нельзя отменить.</p>
-      <div class="modal-actions">
-        <button class="secondary-button" id="cancelClearData" type="button" data-i18n="cancel">Отмена</button>
-        <button class="danger-button" id="confirmClearData" type="button" data-i18n="clearData">Очистить данные</button>
-      </div>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="registerModal" hidden>
-    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
-      <button class="modal-close" id="closeRegister" type="button" aria-label="Закрыть">×</button>
-      <p class="eyebrow" data-i18n="account">Аккаунт</p>
-      <h2 id="registerTitle" data-i18n="createAccount">Аккаунт құру</h2>
-      <p class="modal-description" data-i18n="createAccountDescription">Жазбаларды сақтау үшін қысқа тіркеуден өтіңіз.</p>
-      <form id="registerForm">
-        <label for="registerName" data-i18n="fullName">Аты-жөніңіз</label>
-        <input id="registerName" name="name" type="text" minlength="2" maxlength="60" autocomplete="name" required data-i18n-placeholder="namePlaceholder" placeholder="Атыңыз" />
-        <label for="registerEmail" data-i18n="email">Email</label>
-        <input id="registerEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="amina@example.com" />
-        <label for="registerPassword" data-i18n="password">Құпиясөз</label>
-        <input id="registerPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required data-i18n-placeholder="passwordPlaceholder" placeholder="Кемінде 8 таңба" />
-        <p class="form-message" id="registerMessage" role="status" aria-live="polite"></p>
-        <button class="primary-button full large" id="registerSubmit" type="submit" data-i18n="register">Тіркелу</button>
-      </form>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="loginModal" hidden>
-    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-      <button class="modal-close" id="closeLogin" type="button" aria-label="Закрыть">×</button>
-      <p class="eyebrow" data-i18n="account">Аккаунт</p>
-      <h2 id="loginTitle" data-i18n="loginAccount">Аккаунтқа кіру</h2>
-      <p class="modal-description" data-i18n="loginDescription">Тіркелген email мен құпиясөзді енгізіңіз.</p>
-      <form id="loginForm">
-        <label for="loginEmail" data-i18n="email">Email</label>
-        <input id="loginEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="amina@example.com" />
-        <label for="loginPassword" data-i18n="password">Құпиясөз</label>
-        <input id="loginPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required data-i18n-placeholder="passwordPlaceholder" placeholder="Кемінде 8 таңба" />
-        <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
-        <button class="primary-button full large" id="loginSubmit" type="submit" data-i18n="login">Кіру</button>
-      </form>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="periodModal" hidden>
-    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="periodModalTitle">
-      <button class="modal-close" id="closePeriodModal" type="button" aria-label="Закрыть">×</button>
-      <p class="eyebrow" data-i18n="period">Менструация</p><h2 id="periodModalTitle" data-i18n="periodDetails">Данные периода</h2>
-      <form id="periodForm"><input id="periodId" type="hidden" />
-        <label for="periodStart" data-i18n="startDate">Дата начала</label><input id="periodStart" type="date" required />
-        <label for="periodEnd" data-i18n="endDate">Дата окончания</label><input id="periodEnd" type="date" />
-        <label for="periodFlow" data-i18n="flowIntensity">Интенсивность</label><select id="periodFlow"><option value="spotting" data-i18n="flowSpotting">Мажущие</option><option value="light" data-i18n="flowLight">Лёгкая</option><option value="medium" data-i18n="flowMedium" selected>Средняя</option><option value="heavy" data-i18n="flowHeavy">Сильная</option></select>
-        <p class="form-message" id="periodMessage" role="status" aria-live="polite"></p>
-        <div class="modal-actions"><button class="danger-button" id="deletePeriodButton" type="button" data-i18n="deletePeriod">Удалить</button><button class="primary-button" type="submit" data-i18n="savePeriod">Сохранить</button></div>
-      </form>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="privateNoteModal" hidden><section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="privateNoteTitle"><button class="modal-close" id="closePrivateNote" type="button" aria-label="Закрыть">×</button><p class="eyebrow" data-i18n="privateNotes">Личные отметки</p><h2 id="privateNoteTitle" data-i18n="privateNote">Личная запись</h2><form id="privateNoteForm"><label for="privateNoteDate" data-i18n="privateNoteDate">Дата</label><input id="privateNoteDate" type="date" required /><label for="privateNoteType" data-i18n="privateNoteType">Тип записи</label><select id="privateNoteType"><option value="protected" data-i18n="protectedContact">Защищённый контакт</option><option value="unprotected" data-i18n="unprotectedContact">Незащищённый контакт</option><option value="withdrawal" data-i18n="withdrawalContact">Прерванный контакт</option></select><p class="form-message" id="privateNoteMessage" role="status" aria-live="polite"></p><div class="modal-actions"><button class="danger-button" id="deletePrivateNote" type="button" data-i18n="deletePrivateNote">Удалить отметку</button><button class="primary-button" type="submit" data-i18n="savePrivateNote">Сохранить</button></div></form></section></div>
-
-  <div class="modal-backdrop" id="cycleSettingsModal" hidden>
-    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="cycleSettingsTitle">
-      <button class="modal-close" id="closeCycleSettings" type="button" aria-label="Закрыть">×</button>
-      <p class="eyebrow" data-i18n="personalForecast">Персональный прогноз</p><h2 id="cycleSettingsTitle" data-i18n="cycleSettings">Настройки цикла</h2>
-      <form id="cycleSettingsForm"><label for="preferredCycleLength" data-i18n="cycleLength">Длина цикла</label><input id="preferredCycleLength" type="number" min="21" max="45" required /><label for="preferredPeriodLength" data-i18n="periodLength">Длительность менструации</label><input id="preferredPeriodLength" type="number" min="1" max="10" required /><label for="reminderDays" data-i18n="reminderDays">Напомнить заранее, дней</label><input id="reminderDays" type="number" min="0" max="7" required /><p class="form-message" id="cycleSettingsMessage" role="status" aria-live="polite"></p><button class="primary-button full large" type="submit" data-i18n="saveSettings">Сохранить настройки</button></form>
-    </section>
-  </div>
-     <div class="modal-backdrop" id="pregnancyModal" hidden>
-    <section class="auth-modal pregnancy-modal" id="pregnancyView" role="dialog" aria-modal="true" aria-labelledby="pregnancyTitle">
-      <button class="modal-close" id="closePregnancy" type="button" aria-label="Закрыть">×</button>
+  <section class="view pregnancy-standalone" id="pregnancyModal" data-view-panel="pregnancy">
+    <div class="auth-modal pregnancy-modal" id="pregnancyView">
       <div class="pregnancy-page">
         <div class="pregnancy-hero">
           <span class="pregnancy-hero-icon" aria-hidden="true"><svg class="ui-icon"><use href="#icon-pregnancy"></use></svg></span>
@@ -446,10 +363,92 @@
           <p class="pregnancy-disclaimer" data-i18n="prepDisclaimer">Уточните у выбранного роддома, что именно нужно взять с собой: требования могут отличаться.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Мобильді навигация">
+      <button class="active" data-view="home" type="button"><svg class="ui-icon"><use href="#icon-home"></use></svg><b data-i18n="navHome">Басты</b></button>
+      <button data-view="calendar" type="button"><svg class="ui-icon"><use href="#icon-calendar"></use></svg><b data-i18n="navCalendar">Күнтізбе</b></button>
+      <button data-view="history" type="button"><svg class="ui-icon"><use href="#icon-calendar"></use></svg><b data-i18n="navHistory">История</b></button>
+      <button data-view="insights" type="button"><svg class="ui-icon"><use href="#icon-chart"></use></svg><b data-i18n="navInsights">Талдау</b></button>
+      <button data-view="chat" type="button"><svg class="ui-icon"><use href="#icon-spark"></use></svg><b data-i18n="navChat">AI чат</b></button>
+      <button data-view="profile" type="button"><svg class="ui-icon"><use href="#icon-user"></use></svg><b data-i18n="navProfile">Профиль</b></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="clearDataModal" hidden>
+    <section class="auth-modal" role="alertdialog" aria-modal="true" aria-labelledby="clearDataTitle" aria-describedby="clearDataDescription">
+      <h2 id="clearDataTitle" data-i18n="clearDataTitle">Очистить все данные?</h2>
+      <p class="modal-description" id="clearDataDescription" data-i18n="clearDataDescription">Все записи дневника и данные цикла, сохранённые на этом устройстве, будут удалены. Это действие нельзя отменить.</p>
+      <div class="modal-actions">
+        <button class="secondary-button" id="cancelClearData" type="button" data-i18n="cancel">Отмена</button>
+        <button class="danger-button" id="confirmClearData" type="button" data-i18n="clearData">Очистить данные</button>
+      </div>
     </section>
   </div>
 
-  <div class="modal-backdrop" id="onboardingModal" hidden>
+  <div class="modal-backdrop" id="registerModal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+      <button class="modal-close" id="closeRegister" type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow" data-i18n="account">Аккаунт</p>
+      <h2 id="registerTitle" data-i18n="createAccount">Аккаунт құру</h2>
+      <p class="modal-description" data-i18n="createAccountDescription">Жазбаларды сақтау үшін қысқа тіркеуден өтіңіз.</p>
+      <form id="registerForm">
+        <label for="registerName" data-i18n="fullName">Аты-жөніңіз</label>
+        <input id="registerName" name="name" type="text" minlength="2" maxlength="60" autocomplete="name" required data-i18n-placeholder="namePlaceholder" placeholder="Атыңыз" />
+        <label for="registerEmail" data-i18n="email">Email</label>
+        <input id="registerEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="amina@example.com" />
+        <label for="registerPassword" data-i18n="password">Құпиясөз</label>
+        <input id="registerPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required data-i18n-placeholder="passwordPlaceholder" placeholder="Кемінде 8 таңба" />
+        <p class="form-message" id="registerMessage" role="status" aria-live="polite"></p>
+        <button class="primary-button full large" id="registerSubmit" type="submit" data-i18n="register">Тіркелу</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" id="closeLogin" type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow" data-i18n="account">Аккаунт</p>
+      <h2 id="loginTitle" data-i18n="loginAccount">Аккаунтқа кіру</h2>
+      <p class="modal-description" data-i18n="loginDescription">Тіркелген email мен құпиясөзді енгізіңіз.</p>
+      <form id="loginForm">
+        <label for="loginEmail" data-i18n="email">Email</label>
+        <input id="loginEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="amina@example.com" />
+        <label for="loginPassword" data-i18n="password">Құпиясөз</label>
+        <input id="loginPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required data-i18n-placeholder="passwordPlaceholder" placeholder="Кемінде 8 таңба" />
+        <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+        <button class="primary-button full large" id="loginSubmit" type="submit" data-i18n="login">Кіру</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="periodModal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="periodModalTitle">
+      <button class="modal-close" id="closePeriodModal" type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow" data-i18n="period">Менструация</p><h2 id="periodModalTitle" data-i18n="periodDetails">Данные периода</h2>
+      <form id="periodForm"><input id="periodId" type="hidden" />
+        <label for="periodStart" data-i18n="startDate">Дата начала</label><input id="periodStart" type="date" required />
+        <label for="periodEnd" data-i18n="endDate">Дата окончания</label><input id="periodEnd" type="date" />
+        <label for="periodFlow" data-i18n="flowIntensity">Интенсивность</label><select id="periodFlow"><option value="spotting" data-i18n="flowSpotting">Мажущие</option><option value="light" data-i18n="flowLight">Лёгкая</option><option value="medium" data-i18n="flowMedium" selected>Средняя</option><option value="heavy" data-i18n="flowHeavy">Сильная</option></select>
+        <p class="form-message" id="periodMessage" role="status" aria-live="polite"></p>
+        <div class="modal-actions"><button class="danger-button" id="deletePeriodButton" type="button" data-i18n="deletePeriod">Удалить</button><button class="primary-button" type="submit" data-i18n="savePeriod">Сохранить</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="privateNoteModal" hidden><section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="privateNoteTitle"><button class="modal-close" id="closePrivateNote" type="button" aria-label="Закрыть">×</button><p class="eyebrow" data-i18n="privateNotes">Личные отметки</p><h2 id="privateNoteTitle" data-i18n="privateNote">Личная запись</h2><form id="privateNoteForm"><label for="privateNoteDate" data-i18n="privateNoteDate">Дата</label><input id="privateNoteDate" type="date" required /><label for="privateNoteType" data-i18n="privateNoteType">Тип записи</label><select id="privateNoteType"><option value="protected" data-i18n="protectedContact">Защищённый контакт</option><option value="unprotected" data-i18n="unprotectedContact">Незащищённый контакт</option><option value="withdrawal" data-i18n="withdrawalContact">Прерванный контакт</option></select><p class="form-message" id="privateNoteMessage" role="status" aria-live="polite"></p><div class="modal-actions"><button class="danger-button" id="deletePrivateNote" type="button" data-i18n="deletePrivateNote">Удалить отметку</button><button class="primary-button" type="submit" data-i18n="savePrivateNote">Сохранить</button></div></form></section></div>
+
+  <div class="modal-backdrop" id="cycleSettingsModal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="cycleSettingsTitle">
+      <button class="modal-close" id="closeCycleSettings" type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow" data-i18n="personalForecast">Персональный прогноз</p><h2 id="cycleSettingsTitle" data-i18n="cycleSettings">Настройки цикла</h2>
+      <form id="cycleSettingsForm"><label for="preferredCycleLength" data-i18n="cycleLength">Длина цикла</label><input id="preferredCycleLength" type="number" min="21" max="45" required /><label for="preferredPeriodLength" data-i18n="periodLength">Длительность менструации</label><input id="preferredPeriodLength" type="number" min="1" max="10" required /><label for="reminderDays" data-i18n="reminderDays">Напомнить заранее, дней</label><input id="reminderDays" type="number" min="0" max="7" required /><p class="form-message" id="cycleSettingsMessage" role="status" aria-live="polite"></p><button class="primary-button full large" type="submit" data-i18n="saveSettings">Сохранить настройки</button></form>
+    </section>
+  </div>
+     <div class="modal-backdrop" id="onboardingModal" hidden>
     <section class="auth-modal onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle"><span class="onboarding-icon"><svg class="ui-icon"><use href="#icon-brand"></use></svg></span><p class="eyebrow">Sana</p><h2 id="onboardingTitle" data-i18n="onboardingTitle">Начните с первой отметки</h2><p class="modal-description" data-i18n="onboardingText">Добавьте начало последней менструации. После двух циклов прогноз станет персональным.</p><div class="onboarding-steps"><span data-i18n="onboardingStep1">1. Отметьте период</span><span data-i18n="onboardingStep2">2. Ведите дневник</span><span data-i18n="onboardingStep3">3. Следите за динамикой</span></div><button class="primary-button full large" id="finishOnboarding" type="button" data-i18n="onboardingAction">Добавить первую дату</button><button class="text-button full" id="skipOnboarding" type="button" data-i18n="later">Позже</button></section>
   </div>
 

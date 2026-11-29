@@ -2022,12 +2022,40 @@ button, textarea {
 
 
 
-/* Native language picker: the profile row stays visually unchanged. */
-.language-native-select {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  left: -9999px;
+/* Language choices appear only after the language row is clicked. */
+.language-setting-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.settings-list .language-setting-wrap > #profileLanguageButton {
+  border-bottom: 0;
+}
+.language-popup {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 7px);
+  right: 0;
+  width: min(260px, 100%);
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(55,24,72,.18);
+}
+.language-popup[hidden] {
+  display: none !important;
+}
+.settings-list .language-popup button {
+  display: block;
+  width: 100%;
+  padding: 12px 13px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: .9rem;
+  cursor: pointer;
+}
+.settings-list .language-popup button:hover {
+  background: var(--wash);
+  color: var(--plum);
 }

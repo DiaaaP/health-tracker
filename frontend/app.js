@@ -135,6 +135,86 @@ Object.assign(copy.ru, {
   lateNoticeTitle: 'Менструация задерживается', lateNoticeText: 'Задержка не всегда означает беременность. При вероятности беременности можно сделать тест.', openPregnancy: 'Открыть раздел беременности'
 });
 
+Object.assign(copy.ru, {
+  changeTrackingMode: 'Сменить режим', pregnancySettings: 'Настройки беременности',
+  trackingCycle: 'Отслеживание цикла', trackingCycleDescription: 'Календарь, прогнозы и ваш дневник самочувствия.',
+  pregnancyCalendar: 'Календарь беременности', trackingPregnancy: 'Режим беременности',
+  periodsPaused: 'Прогнозы и отметки менструации приостановлены. Дневник самочувствия доступен.',
+  historyPreserved: 'История цикла сохранена. Пока включён режим беременности, её можно просматривать без изменения дат.',
+  pregnancyConfirmed: 'Беременность подтверждена, я хочу включить её отслеживание.',
+  pregnancyActivationNote: 'Расчёт сам по себе не меняет режим. После включения прогнозы менструации и овуляции будут приостановлены, история сохранится.',
+  activatePregnancy: 'Включить режим беременности', updatePregnancy: 'Сохранить дату беременности',
+  confirmPregnancyFirst: 'Для включения режима подтвердите, что беременность уже установлена.',
+  pregnancyDateTooOld: 'Проверьте дату: она должна быть в пределах последних 43 недель.',
+  returnToCycle: 'Вернуться к отслеживанию цикла', endPregnancyTitle: 'Вернуться к отслеживанию цикла?',
+  endPregnancyDescription: 'Записи и история останутся. Новый прогноз появится после первой новой отметки менструации; перерыв не будет считаться задержкой.',
+  confirmReturnToCycle: 'Вернуться к циклу', cancelAction: 'Отмена', trackingSaved: 'Режим сохранён',
+  trackingSaveError: 'Не удалось сохранить режим. Проверьте подключение и повторите.',
+  trackingLocal: 'Сохранено на этом устройстве', trackingSaving: 'Сохраняем…',
+  weeksUnit: 'недель', ageShort: '{weeks} нед. {days} дн.', gestationalAge: 'Ориентировочный срок',
+  daysRemaining: 'До предполагаемой даты родов', logWellbeing: 'Записать самочувствие',
+  beforePregnancy: 'До начала отсчёта беременности', pregnancyDay: 'День беременности',
+  dueDateDay: 'Предполагаемая дата родов', afterDueDate: 'После предполагаемой даты родов',
+  pregnancyDateNote: 'Срок и дата родов ориентировочные. Их можно уточнить с врачом.',
+  resumeCycleNote: 'Отметьте первую новую менструацию. Перерыв отслеживания не считается задержкой.',
+  selectPeriodDays: 'Отметить дни менструации', selectPeriodStart: 'Выберите первый день менструации.',
+  selectPeriodEnd: 'Теперь выберите последний день или оставьте один день.', continueSelection: 'Продолжить',
+  periodFuture: 'Будущие даты — прогноз. Отмечайте только прошедшие дни и сегодня.',
+  periodOverlap: 'Эти дни уже относятся к другой записи. Откройте её из истории для изменения.',
+  calendarForecastNote: 'Заливка — ваши отметки, пунктир — прогноз. Прогноз не подтверждает овуляцию и не подходит для контрацепции.',
+  ovulationDay: 'Прогноз овуляции', diaryEntry: 'Запись дневника', previousMonth: 'Предыдущий месяц', nextMonth: 'Следующий месяц'
+});
+Object.assign(copy.kk, {
+  changeTrackingMode: 'Режимді өзгерту', pregnancySettings: 'Жүктілік баптаулары',
+  trackingCycle: 'Циклді бақылау', trackingCycleDescription: 'Күнтізбе, болжамдар және хал-жағдай күнделігі.',
+  pregnancyCalendar: 'Жүктілік күнтізбесі', trackingPregnancy: 'Жүктілік режимі',
+  periodsPaused: 'Етеккір болжамдары мен белгілері тоқтатылды. Хал-жағдай күнделігі қолжетімді.',
+  historyPreserved: 'Цикл тарихы сақталды. Жүктілік режимінде оны күндерін өзгертпей қарауға болады.',
+  pregnancyConfirmed: 'Жүктілік расталған, оны бақылау режимін қосқым келеді.',
+  pregnancyActivationNote: 'Есептеу режимді өзгертпейді. Режим қосылғанда етеккір мен овуляция болжамдары тоқтатылып, тарих сақталады.',
+  activatePregnancy: 'Жүктілік режимін қосу', updatePregnancy: 'Жүктілік күнін сақтау',
+  confirmPregnancyFirst: 'Режимді қосу үшін жүктіліктің расталғанын белгілеңіз.',
+  pregnancyDateTooOld: 'Күнді тексеріңіз: соңғы 43 апта шегінде болуы керек.',
+  returnToCycle: 'Циклді бақылауға оралу', endPregnancyTitle: 'Циклді бақылауға ораласыз ба?',
+  endPregnancyDescription: 'Жазбалар мен тарих сақталады. Болжам жаңа етеккір белгісінен кейін пайда болады; үзіліс кешігу болып есептелмейді.',
+  confirmReturnToCycle: 'Циклге оралу', cancelAction: 'Бас тарту', trackingSaved: 'Режим сақталды',
+  trackingSaveError: 'Режим сақталмады. Қосылымды тексеріп, қайталаңыз.',
+  trackingLocal: 'Осы құрылғыда сақталды', trackingSaving: 'Сақталуда…',
+  weeksUnit: 'апта', ageShort: '{weeks} апта {days} күн', gestationalAge: 'Болжамды мерзім',
+  daysRemaining: 'Болжамды босану күніне дейін', logWellbeing: 'Хал-жағдайды белгілеу',
+  beforePregnancy: 'Жүктілік есебі басталғанға дейін', pregnancyDay: 'Жүктілік күні',
+  dueDateDay: 'Болжамды босану күні', afterDueDate: 'Болжамды босану күнінен кейін',
+  pregnancyDateNote: 'Мерзім мен босану күні шамамен берілген. Дәрігермен нақтылауға болады.',
+  resumeCycleNote: 'Алғашқы жаңа етеккірді белгілеңіз. Бақылау үзілісі кешігу болып саналмайды.',
+  selectPeriodDays: 'Етеккір күндерін белгілеу', selectPeriodStart: 'Етеккірдің бірінші күнін таңдаңыз.',
+  selectPeriodEnd: 'Енді соңғы күнді таңдаңыз немесе бір күн қалдырыңыз.', continueSelection: 'Жалғастыру',
+  periodFuture: 'Болашақ күндер — болжам. Тек өткен күндерді және бүгінді белгілеңіз.',
+  periodOverlap: 'Бұл күндер басқа жазбада бар. Өзгерту үшін оны тарихтан ашыңыз.',
+  calendarForecastNote: 'Боялған күндер — белгілеріңіз, үзік сызық — болжам. Болжам овуляцияны растамайды және контрацепцияға жарамайды.',
+  ovulationDay: 'Овуляция болжамы', diaryEntry: 'Күнделік жазбасы', previousMonth: 'Алдыңғы ай', nextMonth: 'Келесі ай'
+});
+
+Object.assign(copy.ru, {
+  storageDatabase: 'Сохранено в локальной базе SQLite', storageBrowser: 'Хранится только в этом браузере',
+  storageOffline: 'Нет подключения. Показана сохранённая копия; изменения не отправлены.',
+  saveFailed: 'Не удалось сохранить. Проверьте подключение и повторите — запись осталась в форме.',
+  restoreTitle: 'Восстановить резервную копию?',
+  restoreDescription: 'Записи дневника, история цикла и режим отслеживания будут заменены данными из файла. Сначала скачайте текущую резервную копию, если хотите сохранить её.',
+  restoreConfirm: 'Восстановить', restoreCounts: 'Записей дневника: {logs}. Отметок цикла: {periods}.',
+  demoNotice: 'Демонстрация · вымышленные данные', demoCycle: 'Айгерим · цикл', demoPregnancy: 'Дана · беременность', navPregnancyShort: 'Берем.',
+  restoreFailed: 'Не удалось подтвердить восстановление. Проверьте подключение и обновите страницу, чтобы проверить сохранённые данные.'
+});
+Object.assign(copy.kk, {
+  storageDatabase: 'Жергілікті SQLite базасында сақталды', storageBrowser: 'Тек осы браузерде сақталады',
+  storageOffline: 'Байланыс жоқ. Сақталған көшірме көрсетілді; өзгерістер жіберілмеді.',
+  saveFailed: 'Сақтау мүмкін болмады. Байланысты тексеріп, қайталаңыз — жазба пішінде қалды.',
+  restoreTitle: 'Сақтық көшірмені қалпына келтіру керек пе?',
+  restoreDescription: 'Күнделік, цикл тарихы және бақылау режимі файлдағы деректермен ауыстырылады. Қазіргі деректерді сақтау үшін алдымен сақтық көшірмені жүктеңіз.',
+  restoreConfirm: 'Қалпына келтіру', restoreCounts: 'Күнделік жазбалары: {logs}. Цикл белгілері: {periods}.',
+  demoNotice: 'Демонстрация · ойдан шығарылған деректер', demoCycle: 'Айгерім · цикл', demoPregnancy: 'Дана · жүктілік', navPregnancyShort: 'Жүктілік',
+  restoreFailed: 'Қалпына келтіруді растау мүмкін болмады. Байланысты тексеріп, сақталған деректерді тексеру үшін бетті жаңартыңыз.'
+});
+
 const dataVersion = 'sana-clean-2026-09-27';
 if (localStorage.getItem('sana-data-version') !== dataVersion) {
   [
@@ -179,12 +259,18 @@ const state = {
   preferences: readPreferences(),
   authToken: localStorage.getItem('sana-auth-token') || ''
 };
+state.tracking = readTrackingCache();
+state.trackerOnline = false;
+state.backendAvailable = false;
+state.demoMode = false;
+state.trackingOnline = false;
+state.periodSelection = null;
+let calendarRequestId = 0;
 
 const registerModal = document.querySelector('#registerModal');
 const loginModal = document.querySelector('#loginModal');
 const periodModal = document.querySelector('#periodModal');
 const cycleSettingsModal = document.querySelector('#cycleSettingsModal');
-const pregnancyModal = document.querySelector('#pregnancyModal');
 const onboardingModal = document.querySelector('#onboardingModal');
 const clearDataModal = document.querySelector('#clearDataModal');
 const ollamaBaseUrl = 'http://127.0.0.1:11434';
@@ -355,33 +441,260 @@ function downloadBlob(blob, filename) {
   setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 }
 
-function exportBackup() {
-  const backup = {
-    format: 'sana-backup', version: 1, exported_at: new Date().toISOString(),
-    logs: Array.from(state.logs.values()), periods: state.periods, preferences: state.preferences, privateNotes: state.privateNotes
-  };
+async function exportBackup() {
+  let records;
+  try { records = await apiRequest('/api/backup'); }
+  catch (error) {
+    if (!canSaveLocally(error)) { showToast(t('saveFailed')); return; }
+    records = { logs: Array.from(state.logs.values()), periods: state.periods, tracking: state.tracking };
+  }
+  const backup = Object.assign({}, records, {
+    format: 'sana-backup', version: 2, exported_at: new Date().toISOString(),
+    preferences: state.preferences, privateNotes: state.privateNotes
+  });
   downloadBlob(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }), 'sana-backup-' + dateKey(today) + '.json');
   showToast(t('backupExported'));
+}
+
+let pendingBackup = null;
+
+function validateBackup(backup) {
+  if (!backup || backup.format !== 'sana-backup' || ![1, 2].includes(backup.version) || !Array.isArray(backup.logs) || !Array.isArray(backup.periods) || backup.logs.length > 5000 || backup.periods.length > 1000) throw new Error('Invalid backup');
+  const dates = new Set();
+  backup.logs.forEach(function (log) {
+    if (log.notes === undefined) log.notes = '';
+    if (log.symptoms === undefined || Array.isArray(log.symptoms) && !log.symptoms.length) log.symptoms = ['none'];
+    if (!SanaTracking.parse(log.entry_date) || log.entry_date > dateKey(today) || typeof log.notes !== 'string' || !Array.isArray(log.symptoms) || validateLog(log) || dates.has(log.entry_date)) throw new Error('Invalid log');
+    dates.add(log.entry_date);
+  });
+  let lastEnd = null;
+  backup.periods.slice().sort(function (a, b) { return String(a.start_date).localeCompare(String(b.start_date)); }).forEach(function (period) {
+    if (period.flow === undefined) period.flow = 'medium';
+    if (validatePeriod(period) || (lastEnd && period.start_date <= lastEnd)) throw new Error('Invalid period');
+    lastEnd = period.end_date || period.start_date;
+  });
+  const raw = backup.tracking || { mode: 'cycle' };
+  if (!['cycle', 'pregnancy'].includes(raw.mode)) throw new Error('Invalid mode');
+  const tracking = SanaTracking.normalize(raw);
+  if (raw.mode === 'pregnancy' && (tracking.mode !== 'pregnancy' || SanaTracking.difference(raw.last_period_date, dateKey(today)) < 0 || SanaTracking.difference(raw.last_period_date, dateKey(today)) > 301)) throw new Error('Invalid pregnancy');
+  if (raw.cycle_resume_date && (!SanaTracking.parse(raw.cycle_resume_date) || raw.cycle_resume_date > dateKey(today))) throw new Error('Invalid resume date');
+  backup.tracking = tracking;
+  return backup;
 }
 
 async function importBackup(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   try {
-    const backup = JSON.parse(await file.text());
-    if (backup.format !== 'sana-backup' || !Array.isArray(backup.logs) || !Array.isArray(backup.periods)) throw new Error('Invalid backup');
-    if (state.authToken) {
-      await apiRequest('/api/data', { method: 'DELETE' });
-      for (const log of backup.logs) await apiRequest('/api/logs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ entry_date: log.entry_date, mood: log.mood, energy: log.energy, symptoms: log.symptoms || [], notes: log.notes || '' }) });
-      for (const period of backup.periods) await apiRequest('/api/periods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ start_date: period.start_date, end_date: period.end_date || null, flow: period.flow || 'medium' }) });
-    } else {
-      setLogs(backup.logs); state.periods = backup.periods; cacheLogs(); cachePeriods();
-    }
-    state.privateNotes = backup.privateNotes && typeof backup.privateNotes === 'object' && !Array.isArray(backup.privateNotes) ? backup.privateNotes : {}; cachePrivateNotes();
-    if (backup.preferences) { state.preferences = Object.assign(readPreferences(), backup.preferences); savePreferences(); }
-    await loadTrackerData(); showToast(t('backupImported'));
-  } catch (error) { showToast(t('backupInvalid')); }
+    if (file.size > 5 * 1024 * 1024) throw new Error('Backup too large');
+    pendingBackup = { data: validateBackup(JSON.parse(await file.text())), token: state.authToken };
+    document.querySelector('#restoreCounts').textContent = t('restoreCounts').replace('{logs}', pendingBackup.data.logs.length).replace('{periods}', pendingBackup.data.periods.length);
+    document.querySelector('#restoreMessage').textContent = '';
+    setModal(document.querySelector('#restoreBackupModal'), true, '#cancelRestore');
+  } catch (error) { pendingBackup = null; showToast(t('backupInvalid')); }
   event.target.value = '';
+}
+
+function cancelRestoreBackup() {
+  pendingBackup = null;
+  setModal(document.querySelector('#restoreBackupModal'), false);
+  document.querySelector('label[for="importBackup"]').focus();
+}
+
+async function confirmRestoreBackup() {
+  if (!pendingBackup || pendingBackup.token !== state.authToken) { cancelRestoreBackup(); return; }
+  if (document.querySelector('#confirmRestore').disabled) return;
+  const backup = pendingBackup.data;
+  const token = pendingBackup.token;
+  const button = document.querySelector('#confirmRestore'); button.disabled = true;
+  document.querySelector('#cancelRestore').disabled = true;
+  try {
+    let local = false;
+    try {
+      await apiRequest('/api/backup/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, backup, { tracking: Object.assign({}, backup.tracking, { confirmed: true }) })) });
+    } catch (error) { if (!canSaveLocally(error)) throw error; local = true; }
+    if (token !== state.authToken) return;
+    setLogs(backup.logs); state.periods = backup.periods; cacheLogs(); cachePeriods();
+    state.tracking = backup.tracking; cacheTracking(local);
+    state.privateNotes = backup.privateNotes && typeof backup.privateNotes === 'object' && !Array.isArray(backup.privateNotes) ? backup.privateNotes : {}; cachePrivateNotes();
+    if (backup.preferences && !validateCycleSettings(Number(backup.preferences.cycleLength), Number(backup.preferences.periodLength), Number(backup.preferences.reminderDays))) { state.preferences = Object.assign(readPreferences(), backup.preferences); savePreferences(); }
+    cancelRestoreBackup();
+    await loadTrackerData(); showToast(t('backupImported'));
+  } catch (error) { document.querySelector('#restoreMessage').textContent = t('restoreFailed'); }
+  finally { button.disabled = false; document.querySelector('#cancelRestore').disabled = false; }
+}
+
+function trackingCacheKey() {
+  const id = localStorage.getItem('sana-user-id');
+  return 'sana-tracking:' + (state.authToken ? 'user:' + (id || 'unknown') : 'guest');
+}
+
+function readTrackingCache() {
+  try { return SanaTracking.normalize(JSON.parse(localStorage.getItem(trackingCacheKey()) || '{}')); }
+  catch (error) { return SanaTracking.normalize(null); }
+}
+
+function cacheTracking(pending) {
+  localStorage.setItem(trackingCacheKey(), JSON.stringify(Object.assign({}, state.tracking, { pending: Boolean(pending) })));
+}
+
+function isPregnancyMode() { return state.tracking.mode === 'pregnancy'; }
+function isPregnancyDate(key) { return isPregnancyMode() && key >= state.tracking.last_period_date && key <= SanaTracking.add(state.tracking.last_period_date, 280); }
+
+async function loadTrackingSettings() {
+  const token = state.authToken;
+  state.trackingOnline = false;
+  state.tracking = readTrackingCache();
+  try {
+    const cached = JSON.parse(localStorage.getItem(trackingCacheKey()) || '{}');
+    const result = cached.pending && !token
+      ? await apiRequest('/api/tracking', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, state.tracking, { confirmed: true })) })
+      : await apiRequest('/api/tracking');
+    if (token !== state.authToken) return;
+    state.tracking = SanaTracking.normalize(result);
+    state.trackingOnline = true;
+    cacheTracking(false);
+  } catch (error) { /* A static deployment keeps the explicitly selected device mode. */ }
+}
+
+async function persistTracking(settings) {
+  const token = state.authToken;
+  let saved = settings;
+  let local = false;
+  try {
+    saved = await apiRequest('/api/tracking', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, settings, { confirmed: true })) });
+  } catch (error) {
+    if (!canSaveLocally(error)) throw error;
+    local = true;
+  }
+  if (token !== state.authToken) throw new Error('Account changed');
+  state.tracking = SanaTracking.normalize(saved);
+  state.trackingOnline = !local;
+  state.periodSelection = null;
+  cacheTracking(local);
+  await loadCalendarForecast();
+  await loadSummary();
+  renderForecastSummary(); updateSelectedDate(); renderCalendar(); renderCharts();
+  renderStorageStatus();
+  return local;
+}
+
+function pregnancyInputError() {
+  const value = document.querySelector('#pregnancyLastPeriod').value;
+  if (!SanaTracking.parse(value)) return t('pregnancyDateRequired');
+  const elapsed = SanaTracking.difference(value, dateKey(today));
+  if (elapsed < 0) return t('pregnancyFutureDate');
+  if (elapsed > 301) return t('pregnancyDateTooOld');
+  return '';
+}
+
+async function activatePregnancyMode() {
+  const message = document.querySelector('#trackingMessage');
+  const error = pregnancyInputError() || (!isPregnancyMode() && !document.querySelector('#pregnancyConfirmed').checked ? t('confirmPregnancyFirst') : '');
+  showFormError(message, error);
+  if (error) return;
+  const button = document.querySelector('#activatePregnancy'); button.disabled = true;
+  try {
+    const local = await persistTracking({ mode: 'pregnancy', last_period_date: document.querySelector('#pregnancyLastPeriod').value, cycle_resume_date: state.tracking.cycle_resume_date });
+    preparePregnancyView(); showToast(t(local ? 'trackingLocal' : 'trackingSaved'));
+  } catch (failure) { showFormError(message, t('trackingSaveError')); }
+  finally { button.disabled = false; }
+}
+
+async function finishPregnancyMode() {
+  const button = document.querySelector('#confirmEndPregnancy'); button.disabled = true;
+  try {
+    const local = await persistTracking({ mode: 'cycle', last_period_date: state.tracking.last_period_date, cycle_resume_date: dateKey(today) });
+    preparePregnancyView(); showToast(t(local ? 'trackingLocal' : 'trackingSaved'));
+  } catch (failure) { showFormError(document.querySelector('#trackingMessage'), t('trackingSaveError')); }
+  finally { button.disabled = false; }
+}
+
+function ageText(details) { return t('ageShort').replace('{weeks}', details.weeks).replace('{days}', details.days); }
+
+function renderTrackingUI() {
+  const pregnant = isPregnancyMode();
+  const details = pregnant ? SanaTracking.pregnancy(state.tracking.last_period_date, dateKey(today)) : null;
+  document.body.classList.toggle('pregnancy-active', pregnant);
+  const text = function (selector, key) { document.querySelectorAll(selector).forEach(function (node) { node.textContent = t(key); }); };
+  document.querySelector('#trackingModeLabel').textContent = t(pregnant ? 'trackingPregnancy' : 'trackingCycle');
+  document.querySelector('#pregnancyTitle').textContent = t(pregnant ? 'pregnancySettings' : 'pregnancyTitle');
+  document.querySelector('#activatePregnancy').textContent = t(pregnant ? 'updatePregnancy' : 'activatePregnancy');
+  document.querySelector('#trackingModeDescription').textContent = pregnant ? ageText(details) + ' · ' + t('pregnancyDateNote') : t(state.tracking.cycle_resume_date ? 'resumeCycleNote' : 'trackingCycleDescription');
+  document.querySelector('#calendarModeNotice').hidden = !pregnant;
+  document.querySelector('#periodLockExplanation').hidden = !pregnant;
+  document.querySelector('#ovulationLegend').hidden = pregnant;
+  ['#markSelectedPeriodButton', '#addPeriodButton', '#historyAddPeriod', '#selectPeriodDays'].forEach(function (selector) { document.querySelector(selector).hidden = pregnant; });
+  renderCycleSettingsState();
+  text('.profile-hero [data-i18n="cycleMode"]', pregnant ? 'trackingPregnancy' : 'cycleMode');
+  text('[data-i18n="cycleCalendar"]', pregnant ? 'pregnancyCalendar' : 'cycleCalendar');
+  text('.cycle-card [data-i18n="currentCycle"]', pregnant ? 'trackingPregnancy' : 'currentCycle');
+  text('.cycle-card [data-i18n="cycleStatus"]', pregnant ? 'gestationalAge' : 'cycleStatus');
+  text('.ring-copy [data-i18n="dayOfCycle"]', pregnant ? 'weeksUnit' : 'dayOfCycle');
+  text('.cycle-side [data-i18n="fertility"]', pregnant ? 'pregnancyMode' : 'fertility');
+  text('.cycle-side [data-i18n="fertileWindow"]', pregnant ? 'estimatedDueDate' : 'fertileWindow');
+  text('.cycle-side [data-i18n="cycleLength"]', pregnant ? 'daysRemaining' : 'cycleLength');
+  text('#logPeriodButton span', pregnant ? 'logWellbeing' : 'markPeriodStart');
+  text('.overview-stats [data-i18n="cycleLength"]', pregnant ? 'gestationalAge' : 'cycleLength');
+  text('.overview-stats [data-i18n="periodLength"]', pregnant ? 'daysRemaining' : 'periodLength');
+  text('.overview-stats .overview-stat:first-child [data-i18n="days"]', pregnant ? 'weeksUnit' : 'days');
+  text('.day-summary .data-list [data-i18n="prediction"]', pregnant ? 'estimatedDueDate' : 'prediction');
+  document.querySelector('#calendarExplainer').textContent = pregnant ? t('pregnancyDateNote') :
+    (state.tracking.cycle_resume_date && !(state.calendar && state.calendar.has_data) ? t('resumeCycleNote') + ' ' : '') + t('calendarForecastNote');
+  document.querySelector('#prevMonth').setAttribute('aria-label', t('previousMonth'));
+  document.querySelector('#nextMonth').setAttribute('aria-label', t('nextMonth'));
+  document.querySelector('.cycle-ring').setAttribute('aria-label', pregnant ? ageText(details) : t('cycleMode'));
+  if (pregnant) {
+    document.querySelector('#cyclePhase').textContent = t('trimester').replace('{number}', details.trimester);
+    document.querySelector('#cycleDayValue').textContent = details.weeks;
+    document.querySelector('#nextPeriodText').textContent = ageText(details);
+    document.querySelector('#fertileRange').textContent = formatDate(details.due_date);
+    const remaining = Math.max(0, SanaTracking.difference(dateKey(today), details.due_date));
+    document.querySelector('#cycleLengthValue').textContent = remaining;
+    document.querySelector('#overviewCycleLength').textContent = details.weeks;
+    document.querySelector('#overviewPeriodLength').textContent = remaining;
+    document.querySelector('#cycleDataStatus').textContent = t('pregnancyDateNote');
+    document.querySelector('#lateNotice').hidden = true;
+    document.querySelector('.cycle-card').classList.remove('late-state');
+    document.querySelector('.ring-progress').style.strokeDashoffset = String(616 * (1 - Math.min(1, details.elapsed_days / 280)));
+  } else if (state.tracking.cycle_resume_date && !(state.calendar && state.calendar.has_data)) {
+    document.querySelector('#nextPeriodText').textContent = t('resumeCycleNote');
+  }
+  const unit = pregnant ? 'pregnancyDay' : 'period';
+  document.querySelectorAll('.legend .period-dot, .home-calendar-legend .period-dot').forEach(function (node) {
+    node.classList.toggle('pregnancy-dot', pregnant); node.nextElementSibling.textContent = t(unit);
+  });
+  document.querySelectorAll('.legend .predicted-period-dot, .legend .fertile-dot').forEach(function (node) { node.parentElement.hidden = pregnant; });
+}
+
+function selectCalendarDate(key) {
+  if (state.periodSelection) {
+    if (key > dateKey(today)) { showToast(t('periodFuture')); return; }
+    const selection = state.periodSelection;
+    if (!selection.start || selection.end) { selection.start = key; selection.end = null; }
+    else {
+      const start = key < selection.start ? key : selection.start;
+      const end = key > selection.start ? key : selection.start;
+      if (daysBetween(start, end) >= 10) { showToast(t('periodTooLong')); return; }
+      selection.start = start; selection.end = end;
+    }
+  }
+  state.selectedDay = Number(key.slice(-2));
+  updateSelectedDate(); renderCalendar();
+}
+
+function renderPeriodSelection() {
+  const selection = state.periodSelection;
+  document.querySelector('#periodSelectionBar').hidden = !selection;
+  document.querySelector('#continuePeriodSelection').disabled = !(selection && selection.start);
+  if (!selection) return;
+  document.querySelector('#periodSelectionText').textContent = !selection.start ? t('selectPeriodStart') :
+    formatDate(selection.start) + (selection.end ? ' — ' + formatDate(selection.end) : '. ' + t('selectPeriodEnd'));
+}
+
+async function goToToday() {
+  state.shownMonth = today.getMonth(); state.shownYear = today.getFullYear(); state.selectedDay = today.getDate();
+  await loadCalendarForecast(); renderForecastSummary(); updateSelectedDate(); renderCalendar();
 }
 
 function t(key) {
@@ -390,7 +703,7 @@ function t(key) {
 
 function readPreferences() {
   try {
-    const saved = JSON.parse(localStorage.getItem('sana-preferences') || '{}');
+    const saved = JSON.parse(localStorage.getItem(dataCacheKey('sana-preferences')) || '{}');
     return {
       useCustom: Boolean(saved.useCustom),
       cycleLength: Math.min(45, Math.max(21, Number(saved.cycleLength) || 28)),
@@ -403,7 +716,7 @@ function readPreferences() {
 }
 
 function savePreferences() {
-  localStorage.setItem('sana-preferences', JSON.stringify(state.preferences));
+  localStorage.setItem(dataCacheKey('sana-preferences'), JSON.stringify(state.preferences));
   const value = document.querySelector('#cycleSettingsValue');
   if (value) value.textContent = state.preferences.useCustom
     ? state.preferences.cycleLength + ' / ' + state.preferences.periodLength
@@ -455,7 +768,8 @@ function buildLocalCalendarForecast(year, month) {
   }).sort(function (first, second) {
     return first.start - second.start;
   });
-  const starts = Array.from(new Set(periods.map(function (period) {
+  const activePeriods = periods.filter(function (period) { return !state.tracking.cycle_resume_date || dateKey(period.start) >= state.tracking.cycle_resume_date; });
+  const starts = Array.from(new Set(activePeriods.map(function (period) {
     return dateKey(period.start);
   }))).map(dateFromKey);
   const gaps = [];
@@ -463,7 +777,7 @@ function buildLocalCalendarForecast(year, month) {
     const gap = Math.round((starts[index] - starts[index - 1]) / 86400000);
     if (gap >= 21 && gap <= 45) gaps.push(gap);
   }
-  const lengths = periods.filter(function (period) {
+  const lengths = activePeriods.filter(function (period) {
     return period.complete;
   }).map(function (period) {
     return Math.round((period.end - period.start) / 86400000) + 1;
@@ -504,12 +818,12 @@ function buildLocalCalendarForecast(year, month) {
     fertile_dates: [],
     ovulation_dates: []
   };
-  if (!starts.length) return result;
+  if (isPregnancyMode() || !starts.length) return SanaTracking.calendar(result, state.tracking, year, month, dateKey(today));
 
   const anchor = starts[starts.length - 1];
   const nextPeriod = addDays(anchor, cycleLength);
-  const lateDays = Math.max(0, Math.floor((today - nextPeriod) / 86400000));
-  const elapsed = Math.floor((today - anchor) / 86400000);
+  const lateDays = Math.max(0, daysBetween(dateKey(nextPeriod), dateKey(today)));
+  const elapsed = daysBetween(dateKey(anchor), dateKey(today));
   if (elapsed >= 0) {
     const currentDay = elapsed + 1;
     const ovulation = addDays(anchor, Math.max(0, cycleLength - 14));
@@ -536,8 +850,8 @@ function buildLocalCalendarForecast(year, month) {
   result.expected_period_start = dateKey(nextPeriod);
   result.late_days = lateDays;
   result.is_late = Boolean(lateDays);
-  result.next_fertile_start = dateKey(nextFertileStart);
-  result.next_fertile_end = dateKey(nextFertileEnd);
+  result.next_fertile_start = lateDays ? null : dateKey(nextFertileStart);
+  result.next_fertile_end = lateDays ? null : dateKey(nextFertileEnd);
 
   const predicted = new Set();
   const fertile = new Set();
@@ -559,13 +873,18 @@ function buildLocalCalendarForecast(year, month) {
     if (ovulation >= monthStart && ovulation <= monthEnd) ovulations.add(dateKey(ovulation));
     cycleStart = addDays(cycleStart, cycleLength);
   }
-  result.predicted_period_dates = Array.from(predicted).sort();
-  result.fertile_dates = Array.from(fertile).sort();
-  result.ovulation_dates = Array.from(ovulations).sort();
-  return result;
+  const visible = function (key) { return !lateDays || key <= dateKey(today); };
+  result.predicted_period_dates = Array.from(predicted).filter(visible).sort();
+  result.fertile_dates = Array.from(fertile).filter(function (key) { return visible(key) && !recorded.has(key); }).sort();
+  result.ovulation_dates = Array.from(ovulations).filter(function (key) { return visible(key) && !recorded.has(key); }).sort();
+  return SanaTracking.calendar(result, state.tracking, year, month, dateKey(today));
 }
 
 function formatDate(key) {
+  if (state.lang === 'kk') {
+    const value = dateFromKey(key);
+    return value.getDate() + ' ' + months.kk[value.getMonth()].toLowerCase();
+  }
   const locale = state.lang === 'kk' ? 'kk-KZ' : 'ru-RU';
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(dateFromKey(key));
 }
@@ -580,6 +899,7 @@ function showToast(message) {
 }
 
 function setView(view) {
+  const enteringPregnancy = view === 'pregnancy' && state.view !== 'pregnancy';
   state.view = view;
   document.querySelectorAll('.view').forEach(function (panel) {
     panel.classList.toggle('active', panel.dataset.viewPanel === view);
@@ -595,9 +915,14 @@ function setView(view) {
     chat: t('navChat'),
     profile: t('navProfile'),
     log: t('dailyLog'),
-    history: t('navHistory')
+    history: t('navHistory'),
+    pregnancy: t('pregnancyMode')
   };
   document.querySelector('#pageTitle').textContent = titles[view];
+  document.querySelectorAll('[data-view]').forEach(function (button) {
+    button.setAttribute('aria-label', titles[button.dataset.view] || button.dataset.view);
+  });
+  if (enteringPregnancy) preparePregnancyView();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -636,8 +961,10 @@ function applyLanguage(lang) {
   });
 
   document.querySelector('#languageValue').textContent = lang === 'kk' ? 'Қазақша' : 'Русский';
+  renderLanguageChoices();
+  renderPrivacyState();
   const locale = lang === 'kk' ? 'kk-KZ' : 'ru-RU';
-  const todayText = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(today);
+  const todayText = formatDate(dateKey(today));
   document.querySelector('#todayLabel').textContent = (lang === 'kk' ? 'Бүгін • ' : 'Сегодня • ') + todayText;
   updateNotificationsText();
   savePreferences();
@@ -648,6 +975,10 @@ function applyLanguage(lang) {
   renderCharts();
   renderChat();
   setView(state.view);
+  renderStorageStatus();
+  if (state.view === 'pregnancy' && document.querySelector('#pregnancyLastPeriod').value) {
+    document.querySelector('#calculatePregnancy').click();
+  }
 }
 
 function updateSelectedDate() {
@@ -671,6 +1002,12 @@ function updateSelectedDate() {
   document.querySelector('#privateNoteSummaryText').textContent = privateNote ? t(privateNote.type + 'Contact') : '';
   const existingPeriod = getPeriodForDate(key);
   document.querySelector('#markSelectedPeriodText').textContent = t(existingPeriod ? 'editPeriod' : 'markPeriodStart');
+  if (isPregnancyMode()) {
+    const details = SanaTracking.pregnancy(state.tracking.last_period_date, key);
+    document.querySelector('#calendarPhaseTitle').textContent = details.elapsed_days < 0 ? t('beforePregnancy') : key > details.due_date ? t('afterDueDate') : ageText(details);
+    document.querySelector('#calendarPhaseDetail').textContent = key === details.due_date ? t('dueDateDay') : t('pregnancyDateNote');
+    document.querySelector('#calendarNextPeriod').textContent = formatDate(details.due_date);
+  }
 }
 
 function phaseForDate(key) {
@@ -719,6 +1056,7 @@ function renderForecastSummary() {
     ? Math.min(1, calendar.current_cycle_day / calendar.cycle_length)
     : 0;
   document.querySelector('.ring-progress').style.strokeDashoffset = String(616 * (1 - progress));
+  renderTrackingUI();
 }
 
 function renderCalendar() {
@@ -748,20 +1086,27 @@ function renderCalendar() {
 
     if (muted) {
       button.classList.add('muted');
+      button.disabled = true;
     } else {
       const key = dateKey(new Date(state.shownYear, state.shownMonth, day));
       const log = state.logs.get(key);
       if (log) button.classList.add('logged');
       if (state.privateNotes[key]) button.classList.add('has-private-note');
-      if (isPeriodDate(key)) button.classList.add('period');
+      const pregnancyDate = isPregnancyDate(key);
+      if (pregnancyDate) button.classList.add('pregnancy-day');
+      else if (isPeriodDate(key)) button.classList.add('period');
       else if (isPredictedPeriodDate(key)) button.classList.add('predicted-period');
       if (isFertileDate(key)) button.classList.add('fertile');
+      if (!pregnancyDate && state.calendar && state.calendar.ovulation_dates.includes(key)) button.classList.add('ovulation');
+      if (pregnancyDate && key === SanaTracking.add(state.tracking.last_period_date, 280)) button.classList.add('due-date');
+      const selection = state.periodSelection;
+      if (selection && selection.start && key >= selection.start && key <= (selection.end || selection.start)) button.classList.add('range-preview');
       if (key === dateKey(today)) button.classList.add('today');
       if (day === state.selectedDay) button.classList.add('selected');
+      button.setAttribute('aria-pressed', String(day === state.selectedDay));
+      button.setAttribute('aria-label', calendarDayLabel(key));
       button.addEventListener('click', function () {
-        state.selectedDay = day;
-        updateSelectedDate();
-        renderCalendar();
+        selectCalendarDate(key);
       });
     }
     grid.appendChild(button);
@@ -774,6 +1119,8 @@ function renderCalendar() {
     element.textContent = week[index];
   });
   renderHomeCalendar(week);
+  renderPeriodSelection();
+  renderTrackingUI();
 }
 
 function renderHomeCalendar(week) {
@@ -812,9 +1159,11 @@ function renderHomeCalendar(week) {
       const key = dateKey(new Date(state.shownYear, state.shownMonth, day));
       if (state.logs.has(key)) button.classList.add('logged');
       if (state.privateNotes[key]) button.classList.add('has-private-note');
-      if (isPeriodDate(key)) button.classList.add('period');
+      if (isPregnancyDate(key)) button.classList.add('pregnancy-day');
+      else if (isPeriodDate(key)) button.classList.add('period');
       else if (isPredictedPeriodDate(key)) button.classList.add('predicted-period');
       if (isFertileDate(key)) button.classList.add('fertile');
+      button.setAttribute('aria-label', calendarDayLabel(key));
       if (key === dateKey(today)) button.classList.add('today');
       button.addEventListener('click', function () {
         state.selectedDay = day;
@@ -846,11 +1195,22 @@ function getPeriodForDate(key) {
 }
 
 function isPredictedPeriodDate(key) {
-  return Boolean(state.calendar && state.calendar.predicted_period_dates.includes(key));
+  return !isPregnancyMode() && Boolean(state.calendar && state.calendar.predicted_period_dates.includes(key));
 }
 
 function isFertileDate(key) {
-  return Boolean(state.calendar && state.calendar.fertile_dates.includes(key));
+  return !isPregnancyMode() && Boolean(state.calendar && state.calendar.fertile_dates.includes(key));
+}
+
+function calendarDayLabel(key) {
+  const labels = [formatDate(key)];
+  if (isPregnancyMode() && key >= state.tracking.last_period_date) labels.push(ageText(SanaTracking.pregnancy(state.tracking.last_period_date, key)));
+  else if (isPeriodDate(key)) labels.push(t('recordedDay'));
+  else if (isPredictedPeriodDate(key)) labels.push(t('predictedPeriod'));
+  if (isFertileDate(key)) labels.push(t('fertileWindow'));
+  if (state.logs.has(key)) labels.push(t('diaryEntry'));
+  if (key === dateKey(today)) labels.push(t('today'));
+  return labels.join(', ');
 }
 
 function updateLoggerDate() {
@@ -889,9 +1249,56 @@ function openLog() {
   setView('log');
 }
 
+function dataCacheKey(key) {
+  // Read identity from storage: this helper is also used during state creation.
+  return localStorage.getItem('sana-auth-token') ? key + ':user:' + (localStorage.getItem('sana-user-id') || 'unknown') : key;
+}
+
+function localServerExpected() {
+  return state.backendAvailable || Boolean(window.location && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname));
+}
+
+function canSaveLocally(error) {
+  return !state.authToken && !localServerExpected() && (!error.status || [404, 405].includes(error.status));
+}
+
+function renderStorageStatus() {
+  const key = state.trackerOnline && state.trackingOnline ? 'storageDatabase' : localServerExpected() || state.authToken ? 'storageOffline' : 'storageBrowser';
+  const status = document.querySelector('#storageStatus');
+  if (status) status.textContent = t(key);
+  document.querySelectorAll('[data-i18n="privacyShort"]').forEach(function (node) { node.textContent = t(key); });
+  document.querySelectorAll('[data-i18n="privacyText"]').forEach(function (node) {
+    node.textContent = t(key) + '. ' + (state.lang === 'kk'
+      ? 'Күнделік, цикл тарихы және бақылау режимі аккаунтқа немесе осы браузердің қонағына тиесілі. Құпия белгілер мен баптаулар браузерде сақталады. JSON көшірмесін жүктеп алуға болады.'
+      : 'Дневник, история цикла и режим относятся к вашему аккаунту или гостю этого браузера. Приватные отметки и настройки хранятся в браузере. Можно скачать JSON-копию.');
+  });
+}
+
+async function loadBackendInfo() {
+  try {
+    const health = await apiRequest('/api/health');
+    state.backendAvailable = health.service === 'sana-api' && health.status === 'ok';
+    state.demoMode = state.backendAvailable && health.demo_mode === true;
+  } catch (error) { state.backendAvailable = false; state.demoMode = false; }
+  const panel = document.querySelector('#demoPanel');
+  if (panel) panel.hidden = !state.demoMode;
+}
+
+async function selectDemoAccount(email) {
+  if (!state.demoMode) return;
+  const buttons = document.querySelectorAll('[data-demo-account]');
+  buttons.forEach(function (button) { button.disabled = true; });
+  try {
+    const result = await apiRequest('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: 'SanaDemo2026!' }) });
+    await handleAuthSuccess(result, document.querySelector('#loginMessage'), loginModal, document.querySelector('#loginForm'));
+    setView('home'); showToast(t('loginSuccess'));
+  } catch (error) { showToast(t('loginFailed')); }
+  finally { buttons.forEach(function (button) { button.disabled = false; }); }
+}
+
 function readLocalLogs() {
   try {
-    const logs = JSON.parse(localStorage.getItem('sana-logs') || '[]');
+    const logs = JSON.parse(localStorage.getItem(dataCacheKey('sana-logs')) || '[]');
     return Array.isArray(logs) ? logs : [];
   } catch (error) {
     return [];
@@ -899,12 +1306,12 @@ function readLocalLogs() {
 }
 
 function cacheLogs() {
-  localStorage.setItem('sana-logs', JSON.stringify(Array.from(state.logs.values())));
+  localStorage.setItem(dataCacheKey('sana-logs'), JSON.stringify(Array.from(state.logs.values())));
 }
 
 function readLocalPeriods() {
   try {
-    const periods = JSON.parse(localStorage.getItem('sana-periods') || '[]');
+    const periods = JSON.parse(localStorage.getItem(dataCacheKey('sana-periods')) || '[]');
     return Array.isArray(periods) ? periods : [];
   } catch (error) {
     return [];
@@ -912,12 +1319,12 @@ function readLocalPeriods() {
 }
 
 function cachePeriods() {
-  localStorage.setItem('sana-periods', JSON.stringify(state.periods));
+  localStorage.setItem(dataCacheKey('sana-periods'), JSON.stringify(state.periods));
 }
 
 function readPrivateNotes() {
   try {
-    const notes = JSON.parse(localStorage.getItem('sana-private-notes') || '{}');
+    const notes = JSON.parse(localStorage.getItem(dataCacheKey('sana-private-notes')) || '{}');
     return notes && typeof notes === 'object' && !Array.isArray(notes) ? notes : {};
   } catch (error) {
     return {};
@@ -925,7 +1332,7 @@ function readPrivateNotes() {
 }
 
 function cachePrivateNotes() {
-  localStorage.setItem('sana-private-notes', JSON.stringify(state.privateNotes));
+  localStorage.setItem(dataCacheKey('sana-private-notes'), JSON.stringify(state.privateNotes));
 }
 
 function setLogs(logs) {
@@ -953,16 +1360,24 @@ async function apiRequest(path, options) {
 }
 
 async function loadTrackerData() {
+  const token = state.authToken;
+  state.privateNotes = readPrivateNotes(); state.preferences = readPreferences();
+  await loadTrackingSettings();
+  if (token !== state.authToken) return;
   try {
     const responses = await Promise.all([
       apiRequest('/api/logs?limit=100'),
       apiRequest('/api/periods')
     ]);
+    if (token !== state.authToken) return;
     setLogs(responses[0]);
     state.periods = responses[1];
+    state.trackerOnline = true;
     cacheLogs();
     cachePeriods();
   } catch (error) {
+    if (token !== state.authToken) return;
+    state.trackerOnline = false;
     setLogs(readLocalLogs());
     state.periods = readLocalPeriods();
   }
@@ -972,19 +1387,32 @@ async function loadTrackerData() {
   updateSelectedDate();
   renderCalendar();
   renderCharts();
+  savePreferences(); renderStorageStatus();
+  if (state.view === 'pregnancy') preparePregnancyView();
 }
 
 async function loadCalendarForecast() {
+  const request = ++calendarRequestId;
+  const year = state.shownYear; const month = state.shownMonth;
+  const token = state.authToken;
+  let calendar;
   try {
     const custom = state.preferences.useCustom
       ? '&cycle_length=' + state.preferences.cycleLength + '&period_length=' + state.preferences.periodLength
       : '';
-    state.calendar = await apiRequest(
-      '/api/calendar?year=' + state.shownYear + '&month=' + (state.shownMonth + 1) + custom
+    calendar = await apiRequest(
+      '/api/calendar?year=' + year + '&month=' + (month + 1) + custom
     );
+    if (!calendar || !Object.prototype.hasOwnProperty.call(calendar, 'tracking_mode')) calendar = buildLocalCalendarForecast(year, month);
   } catch (error) {
-    state.calendar = buildLocalCalendarForecast(state.shownYear, state.shownMonth);
+    calendar = buildLocalCalendarForecast(year, month);
   }
+  if (request !== calendarRequestId || token !== state.authToken) return;
+  if (calendar.tracking_mode && calendar.tracking_mode !== state.tracking.mode) {
+    await loadTrackingSettings();
+    if (request !== calendarRequestId || token !== state.authToken) return;
+  }
+  state.calendar = SanaTracking.calendar(calendar, state.tracking, year, month, dateKey(today));
 }
 
 const allowedMoods = ['happy', 'calm', 'sensitive', 'sad', 'angry'];
@@ -1028,8 +1456,9 @@ function validateLog(payload) {
 }
 
 function validatePeriod(payload) {
-  if (!datePattern.test(payload.start_date)) return t('invalidDate');
-  if (payload.end_date && !datePattern.test(payload.end_date)) return t('invalidDate');
+  if (!SanaTracking.parse(payload.start_date)) return t('invalidDate');
+  if (payload.end_date && !SanaTracking.parse(payload.end_date)) return t('invalidDate');
+  if (payload.start_date > dateKey(today) || payload.end_date > dateKey(today)) return t('periodFuture');
   if (payload.end_date && payload.end_date < payload.start_date) return t('invalidPeriodDates');
   if (payload.end_date && daysBetween(payload.start_date, payload.end_date) + 1 > 10) return t('periodTooLong');
   if (!allowedFlows.includes(payload.flow)) return t('invalidFlow');
@@ -1102,15 +1531,19 @@ function localSummary() {
     period_length: state.calendar && state.calendar.has_data ? state.calendar.period_length : null,
     first_log_date: first,
     latest_log_date: latest,
-    status: state.logs.size && state.periods.length ? 'ready' : 'needs_more_data',
+    status: state.logs.size && (state.periods.length || isPregnancyMode()) ? 'ready' : 'needs_more_data',
     offline: true
   };
 }
 
 async function loadSummary() {
+  const token = state.authToken;
   try {
-    state.summary = await apiRequest('/api/summary');
+    const summary = await apiRequest('/api/summary');
+    if (token !== state.authToken) return;
+    state.summary = summary;
   } catch (error) {
+    if (token !== state.authToken) return;
     state.summary = null;
   }
   renderServerSummary();
@@ -1141,9 +1574,13 @@ function renderServerSummary() {
   note.textContent = summary.cycle_length
     ? t('summaryCycle').replace('{cycle}', summary.cycle_length).replace('{period}', summary.period_length || '—')
     : t('summaryNeedsDataText');
+  if (isPregnancyMode()) note.textContent = t('periodsPaused');
 }
 
 async function saveLog() {
+  const button = document.querySelector('#saveLog');
+  if (button.disabled) return;
+  const token = state.authToken;
   const payload = {
     entry_date: state.logDate,
     mood: state.mood,
@@ -1158,6 +1595,8 @@ async function saveLog() {
   if (logError) return;
 
   let saved = payload;
+  let local = false;
+  button.disabled = true;
   try {
     saved = await apiRequest('/api/logs', {
       method: 'POST',
@@ -1165,8 +1604,11 @@ async function saveLog() {
       body: JSON.stringify(payload)
     });
   } catch (error) {
+    if (!canSaveLocally(error)) { showFormError(logMessage, t('saveFailed')); return; }
+    local = true;
     saved = Object.assign({ id: Date.now(), created_at: new Date().toISOString() }, payload);
-  }
+  } finally { button.disabled = false; }
+  if (token !== state.authToken) return;
 
   state.logs.set(saved.entry_date, saved);
   const savedDate = dateFromKey(saved.entry_date);
@@ -1179,17 +1621,21 @@ async function saveLog() {
   renderCalendar();
   renderCharts();
   await loadSummary();
-  showToast(t('saved'));
+  renderStorageStatus();
+  showToast(t(local ? 'storageBrowser' : 'saved'));
   setTimeout(function () {
     setView('calendar');
   }, 400);
 }
 
 function openPeriodEditor(key, period) {
+  if (isPregnancyMode()) { showToast(t('periodsPaused')); return; }
   const existing = period || getPeriodForDate(key);
   document.querySelector('#periodId').value = existing ? existing.id : '';
   document.querySelector('#periodStart').value = existing ? existing.start_date : key;
   document.querySelector('#periodEnd').value = existing && existing.end_date ? existing.end_date : '';
+  document.querySelector('#periodStart').max = dateKey(today);
+  document.querySelector('#periodEnd').max = dateKey(today);
   document.querySelector('#periodFlow').value = existing && existing.flow ? existing.flow : 'medium';
   document.querySelector('#deletePeriodButton').hidden = !existing;
   document.querySelector('#periodMessage').textContent = '';
@@ -1210,6 +1656,7 @@ async function refreshPeriodViews() {
 
 async function savePeriodDetails(event) {
   event.preventDefault();
+  if (isPregnancyMode()) { showToast(t('periodsPaused')); return; }
   const id = document.querySelector('#periodId').value;
   const payload = {
     start_date: document.querySelector('#periodStart').value,
@@ -1222,13 +1669,25 @@ async function savePeriodDetails(event) {
   markInvalid(document.querySelector('#periodStart'), !datePattern.test(payload.start_date));
   markInvalid(document.querySelector('#periodEnd'), Boolean(periodError) && Boolean(payload.end_date));
   if (periodError) return;
+  const overlaps = state.periods.some(function (period) {
+    return String(period.id) !== String(id) && !(period.start_date === payload.start_date && !id) &&
+      period.start_date <= (payload.end_date || payload.start_date) && (period.end_date || period.start_date) >= payload.start_date;
+  });
+  if (overlaps) { showFormError(message, t('periodOverlap')); return; }
   let saved;
   try {
     saved = await apiRequest(id ? '/api/periods/' + id : '/api/periods', {
       method: id ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
     });
   } catch (error) {
+    if (!canSaveLocally(error)) {
+      showFormError(message, t(error.message === 'pregnancy_mode' ? 'periodsPaused' : error.message === 'period_overlap' ? 'periodOverlap' : 'trackingSaveError')); return;
+    }
     saved = Object.assign({ id: id ? Number(id) : Date.now(), created_at: new Date().toISOString() }, payload);
+  }
+  if (!id) {
+    const duplicate = state.periods.find(function (period) { return period.start_date === saved.start_date; });
+    if (duplicate) saved.id = duplicate.id;
   }
   const index = state.periods.findIndex(function (period) { return String(period.id) === String(saved.id); });
   if (index >= 0) state.periods[index] = saved;
@@ -1239,9 +1698,11 @@ async function savePeriodDetails(event) {
 }
 
 async function deleteEditedPeriod() {
+  if (isPregnancyMode()) { showToast(t('periodsPaused')); return; }
   const id = document.querySelector('#periodId').value;
   if (!id || !window.confirm(t('confirmDeletePeriod'))) return;
-  try { await apiRequest('/api/periods/' + id, { method: 'DELETE' }); } catch (error) {}
+  try { await apiRequest('/api/periods/' + id, { method: 'DELETE' }); }
+  catch (error) { if (!canSaveLocally(error)) { showToast(t('saveFailed')); return; } }
   state.periods = state.periods.filter(function (period) { return String(period.id) !== String(id); });
   await refreshPeriodViews();
   setModal(periodModal, false);
@@ -1288,6 +1749,7 @@ function renderFullCycleHistory() {
     edit.type = 'button';
     edit.className = 'text-button';
     edit.textContent = t('historyEdit');
+    edit.hidden = isPregnancyMode();
     edit.addEventListener('click', function () { openPeriodEditor(period.start_date, period); });
     top.append(heading, edit);
     const details = document.createElement('div');
@@ -1327,6 +1789,7 @@ function renderPeriodHistory() {
     const length = document.createElement('small'); length.textContent = period.end_date ? (daysBetween(period.start_date, period.end_date) + 1) + ' ' + t('days') : t('notMarked');
     dates.append(title, length);
     const flow = document.createElement('i'); flow.className = 'period-flow'; flow.textContent = t('flow' + (period.flow || 'medium').charAt(0).toUpperCase() + (period.flow || 'medium').slice(1));
+    button.disabled = isPregnancyMode();
     button.append(dates, flow); button.addEventListener('click', function () { openPeriodEditor(period.start_date, period); }); container.appendChild(button);
   });
 }
@@ -1342,13 +1805,14 @@ function renderCharts() {
 }
 
 function renderAnalytics() {
-  const starts = state.periods.map(function (period) { return period.start_date; }).filter(Boolean).sort();
+  const activePeriods = state.periods.filter(function (period) { return !state.tracking.cycle_resume_date || period.start_date >= state.tracking.cycle_resume_date; });
+  const starts = activePeriods.map(function (period) { return period.start_date; }).filter(Boolean).sort();
   const gaps = [];
   for (let index = 1; index < starts.length; index += 1) {
     const gap = daysBetween(starts[index - 1], starts[index]);
     if (gap >= 21 && gap <= 45) gaps.push(gap);
   }
-  const lengths = state.periods.filter(function (period) { return period.end_date; }).map(function (period) {
+  const lengths = activePeriods.filter(function (period) { return period.end_date; }).map(function (period) {
     return daysBetween(period.start_date, period.end_date) + 1;
   }).filter(function (length) { return length >= 1 && length <= 10; });
   const average = function (values) { return values.length ? Math.round(values.reduce(function (sum, value) { return sum + value; }, 0) / values.length) : null; };
@@ -1374,6 +1838,12 @@ function renderAnalytics() {
   const top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
   document.querySelector('#insightObservationTitle').textContent = top ? t('observationFound').replace('{symptom}', symptomLabel(top)) : t('observationEmpty');
   document.querySelector('#insightObservationText').textContent = top ? t('observationFoundText').replace('{count}', counts[top]) : t('observationEmptyText');
+  document.querySelector('.insight-lead > .insight-stats').hidden = isPregnancyMode();
+  document.querySelector('.insight-lead > .eyebrow').textContent = t(isPregnancyMode() ? 'trackingPregnancy' : 'cycleAnalysis');
+  if (isPregnancyMode()) {
+    document.querySelector('#insightTitle').textContent = ageText(SanaTracking.pregnancy(state.tracking.last_period_date, dateKey(today)));
+    document.querySelector('#insightSummary').textContent = t('periodsPaused');
+  }
 }
 
 function renderWeeklyChart() {
@@ -1395,7 +1865,9 @@ function renderWeeklyChart() {
     bar.style.setProperty('--h', score ? (18 + score * 24) + '%' : '8%');
     bar.classList.toggle('empty', !score);
     bar.classList.toggle('today', dateKey(date) === dateKey(today));
-    bar.querySelector('small').textContent = new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(date);
+    bar.querySelector('small').textContent = state.lang === 'kk'
+      ? ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'][date.getDay()]
+      : new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(date);
   });
 
   const available = scores.filter(Boolean);
@@ -1451,6 +1923,16 @@ function setModal(modal, open, focusSelector) {
   }
 }
 
+function resetOwnerView() {
+  setLogs(readLocalLogs()); state.periods = readLocalPeriods();
+  state.privateNotes = readPrivateNotes(); state.preferences = readPreferences();
+  state.tracking = readTrackingCache(); state.trackingOnline = false;
+  state.calendar = null; state.summary = null; state.trackerOnline = false; state.periodSelection = null;
+  fillLogForm(dateKey(today));
+  renderForecastSummary(); updateSelectedDate(); renderCalendar(); renderCharts(); renderStorageStatus();
+  if (state.view === 'pregnancy') preparePregnancyView();
+}
+
 function updateAuthUI() {
   const loggedIn = Boolean(state.authToken);
   document.querySelectorAll('[data-open-register], [data-open-login]').forEach(function (button) {
@@ -1467,6 +1949,8 @@ async function handleAuthSuccess(result, message, modal, form) {
   localStorage.setItem('sana-auth-token', result.token);
   localStorage.setItem('sana-auth-expires', result.expires_at);
   localStorage.setItem('sana-user-name', result.user.name);
+  localStorage.setItem('sana-user-id', String(result.user.id));
+  resetOwnerView();
   updateAuthUI();
   await loadTrackerData();
   message.classList.add('success');
@@ -1554,9 +2038,10 @@ async function logout() {
     // A missing/expired server session can still be cleared locally.
   }
   state.authToken = '';
-  ['sana-auth-token', 'sana-auth-expires', 'sana-user-name'].forEach(function (key) {
+  ['sana-auth-token', 'sana-auth-expires', 'sana-user-name', 'sana-user-id'].forEach(function (key) {
     localStorage.removeItem(key);
   });
+  resetOwnerView();
   updateAuthUI();
   await loadChatHistory();
   await loadTrackerData();
@@ -1583,6 +2068,7 @@ async function toggleNotifications() {
 }
 
 function maybeSendCycleNotification(force) {
+  if (isPregnancyMode()) return;
   if (localStorage.getItem('sana-notifications') !== 'true' || !state.calendar || !state.calendar.has_data) return;
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   const key = dateKey(today); const last = localStorage.getItem('sana-last-notification');
@@ -1599,16 +2085,70 @@ function maybeSendCycleNotification(force) {
   localStorage.setItem('sana-last-notification', key);
 }
 
+Object.assign(copy.ru, {
+  chooseLanguage: 'Выберите язык интерфейса.',
+  privacyShowData: 'Показать данные на экране',
+  privacyScreenNote: 'Данные на экране скрыты. Это защита от посторонних взглядов: записи не удаляются и не шифруются.',
+  cycleSettingsPaused: 'Во время беременности настройки и прогнозы менструации приостановлены. Сохранённые значения останутся; изменить их можно после возврата к отслеживанию цикла.'
+});
+Object.assign(copy.kk, {
+  chooseLanguage: 'Интерфейс тілін таңдаңыз.',
+  privacyShowData: 'Экрандағы деректерді көрсету',
+  privacyScreenNote: 'Экрандағы деректер жасырылды. Бұл бөгде көзден қорғайды: жазбалар жойылмайды және шифрланбайды.',
+  cycleSettingsPaused: 'Жүктілік кезінде етеккір баптаулары мен болжамдары уақытша тоқтатылған. Сақталған мәндер қалады; оларды циклді бақылауға оралғаннан кейін өзгертуге болады.'
+});
+
 function togglePrivacy() {
   const enabled = document.body.classList.toggle('privacy-mode');
+  renderPrivacyState();
   showToast(t(enabled ? 'privacyEnabled' : 'privacyDisabled'));
 }
 
+function renderPrivacyState() {
+  const enabled = document.body.classList.contains('privacy-mode');
+  document.querySelector('#privacyButton').setAttribute('aria-pressed', String(enabled));
+  const label = document.querySelector('#privacyButton small');
+  label.dataset.i18n = enabled ? 'privacyShowData' : 'privacyAction';
+  label.textContent = t(label.dataset.i18n);
+  document.querySelector('#privacyNotice').hidden = !enabled;
+  document.querySelectorAll('.view:not(#profileView)').forEach(function (view) { view.inert = enabled; });
+}
+
+function renderLanguageChoices() {
+  document.querySelectorAll('[data-language-choice]').forEach(function (button) {
+    const selected = button.dataset.lang === state.lang;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+}
+
+function openLanguageDialog() {
+  renderLanguageChoices();
+  setModal(document.querySelector('#languageModal'), true, '[data-language-choice][data-lang="' + state.lang + '"]');
+}
+
+function closeLanguageDialog() {
+  setModal(document.querySelector('#languageModal'), false);
+  document.querySelector('#profileLanguageButton').focus();
+}
+
+function renderCycleSettingsState() {
+  const pregnant = isPregnancyMode();
+  document.querySelector('#cycleSettingsButton').disabled = false;
+  document.querySelector('#cycleSettingsButton').title = pregnant ? t('cycleSettingsPaused') : '';
+  ['#preferredCycleLength', '#preferredPeriodLength', '#reminderDays', '#saveCycleSettings'].forEach(function (selector) {
+    document.querySelector(selector).disabled = pregnant;
+  });
+  document.querySelector('#cycleSettingsPauseNotice').hidden = !pregnant;
+  document.querySelector('#cycleSettingsPregnancy').hidden = !pregnant;
+}
+
 function openCycleSettings() {
+  renderCycleSettingsState();
   document.querySelector('#preferredCycleLength').value = state.preferences.cycleLength;
   document.querySelector('#preferredPeriodLength').value = state.preferences.periodLength;
   document.querySelector('#reminderDays').value = state.preferences.reminderDays;
-  setModal(cycleSettingsModal, true, '#preferredCycleLength');
+  setModal(cycleSettingsModal, true, isPregnancyMode() ? '#cycleSettingsPregnancy' : '#preferredCycleLength');
 }
 
 function openPrivateNoteEditor(key) {
@@ -1645,22 +2185,35 @@ function deletePrivateNote() {
 }
 
 function openPregnancyMode() {
+  setView('pregnancy');
+}
+
+function preparePregnancyView() {
   const input = document.querySelector('#pregnancyLastPeriod');
   const latestPeriod = state.periods.slice().sort(function (a, b) {
     return b.start_date.localeCompare(a.start_date);
   })[0];
-  input.value = localStorage.getItem('sana-pregnancy-lmp') || (latestPeriod ? latestPeriod.start_date : '');
+  input.value = state.tracking.last_period_date || (latestPeriod ? latestPeriod.start_date : '');
+  input.max = dateKey(today); input.min = SanaTracking.add(dateKey(today), -301);
+  document.querySelector('#pregnancyConfirmed').checked = isPregnancyMode();
+  document.querySelector('#pregnancyConfirmationLabel').hidden = isPregnancyMode();
+  document.querySelector('#endPregnancy').hidden = !isPregnancyMode();
+  document.querySelector('#endPregnancyConfirm').hidden = true;
+  document.querySelector('#activatePregnancy').textContent = t(isPregnancyMode() ? 'updatePregnancy' : 'activatePregnancy');
+  document.querySelector('#trackingMessage').textContent = '';
   document.querySelector('#pregnancyResult').hidden = true;
   document.querySelector('#pregnancyProgress').hidden = true;
-  setModal(pregnancyModal, true, '#pregnancyLastPeriod');
+  document.querySelector('#pregnancyBaby').hidden = true;
+  if (input.value) document.querySelector('#calculatePregnancy').click();
 }
 
 function calculatePregnancy() {
   const input = document.querySelector('#pregnancyLastPeriod');
   const result = document.querySelector('#pregnancyResult');
   result.hidden = false;
-  if (!input.value) {
-    result.textContent = t('pregnancyDateRequired');
+  const validationError = pregnancyInputError();
+  if (validationError) {
+    result.textContent = validationError;
     document.querySelector('#pregnancyProgress').hidden = true;
     return;
   }
@@ -1672,7 +2225,6 @@ function calculatePregnancy() {
     document.querySelector('#pregnancyProgress').hidden = true;
     return;
   }
-  localStorage.setItem('sana-pregnancy-lmp', input.value);
   const weeks = Math.floor(elapsedDays / 7);
   const extraDays = elapsedDays % 7;
   const trimester = weeks <= 13 ? 1 : weeks <= 27 ? 2 : 3;
@@ -1684,13 +2236,18 @@ function calculatePregnancy() {
   document.querySelector('#pregnancyWeekTitle').textContent = t('pregnancyWeekResult').replace('{weeks}', weeks).replace('{days}', extraDays);
   document.querySelector('#pregnancyRemaining').textContent = t('pregnancyRemaining').replace('{weeks}', remainingWeeks);
   document.querySelector('#pregnancyWeekCircle').textContent = weeks + '/40';
-  document.querySelector('#pregnancyDueDate').textContent = new Intl.DateTimeFormat(state.lang === 'kk' ? 'kk-KZ' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(dueDate);
+  document.querySelector('#pregnancyDueDate').textContent = formatDate(dateKey(dueDate)) + ' ' + dueDate.getFullYear();
   document.querySelector('#pregnancyCircle').style.setProperty('--pregnancy-progress', progress + '%');
   document.querySelector('#pregnancyProgress').hidden = false;
 }
 
 async function saveCycleSettingsForm(event) {
   event.preventDefault();
+  if (isPregnancyMode()) {
+    renderCycleSettingsState();
+    showFormError(document.querySelector('#cycleSettingsMessage'), t('cycleSettingsPaused'));
+    return;
+  }
   const cycleLength = Number(document.querySelector('#preferredCycleLength').value);
   const periodLength = Number(document.querySelector('#preferredPeriodLength').value);
   const reminderDays = Number(document.querySelector('#reminderDays').value);
@@ -1730,17 +2287,23 @@ async function confirmClearData() {
 }
 
 async function clearLocalData() {
+  let clearedOnServer = false;
   try {
     await apiRequest('/api/data', { method: 'DELETE' });
+    clearedOnServer = true;
   } catch (error) {
+    if (!canSaveLocally(error)) { showToast(t('saveFailed')); return; }
     // GitHub Pages has no backend, so local cleanup below is enough there.
   }
   ['sana-logs', 'sana-periods', 'sana-notifications', 'sana-private-notes'].forEach(function (key) {
-    localStorage.removeItem(key);
+    localStorage.removeItem(dataCacheKey(key));
   });
   state.logs.clear();
   state.periods = [];
   state.privateNotes = {};
+  localStorage.removeItem(trackingCacheKey());
+  state.tracking = SanaTracking.normalize(null);
+  if (!clearedOnServer) cacheTracking(true);
   await loadCalendarForecast();
   await loadSummary();
   renderForecastSummary();
@@ -1861,6 +2424,48 @@ async function sendChatMessage(event) {
 }
 
 function bindEvents() {
+  document.querySelectorAll('[data-demo-account]').forEach(function (button) {
+    button.addEventListener('click', function () { selectDemoAccount(button.dataset.demoAccount); });
+  });
+  document.querySelector('#cancelRestore').addEventListener('click', cancelRestoreBackup);
+  document.querySelector('#confirmRestore').addEventListener('click', confirmRestoreBackup);
+  const restoreModal = document.querySelector('#restoreBackupModal');
+  restoreModal.addEventListener('click', function (event) { if (event.target === restoreModal && !document.querySelector('#confirmRestore').disabled) cancelRestoreBackup(); });
+  restoreModal.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab') return;
+    const first = document.querySelector('#cancelRestore'); const last = document.querySelector('#confirmRestore');
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  document.querySelector('#trackingModeButton').addEventListener('click', openPregnancyMode);
+  document.querySelector('#calendarPregnancySettings').addEventListener('click', openPregnancyMode);
+  document.querySelector('#activatePregnancy').addEventListener('click', activatePregnancyMode);
+  document.querySelector('#endPregnancy').addEventListener('click', function () {
+    document.querySelector('#endPregnancyConfirm').hidden = false;
+    document.querySelector('#cancelEndPregnancy').focus();
+  });
+  document.querySelector('#cancelEndPregnancy').addEventListener('click', function () {
+    document.querySelector('#endPregnancyConfirm').hidden = true;
+    document.querySelector('#endPregnancy').focus();
+  });
+  document.querySelector('#confirmEndPregnancy').addEventListener('click', finishPregnancyMode);
+  document.querySelector('#pregnancyLastPeriod').addEventListener('change', function () {
+    document.querySelector('#trackingMessage').textContent = '';
+    document.querySelector('#calculatePregnancy').click();
+  });
+  document.querySelector('#calendarToday').addEventListener('click', goToToday);
+  document.querySelector('#selectPeriodDays').addEventListener('click', function () {
+    if (isPregnancyMode()) return;
+    state.periodSelection = { start: null, end: null }; renderCalendar();
+  });
+  document.querySelector('#cancelPeriodSelection').addEventListener('click', function () { state.periodSelection = null; renderCalendar(); });
+  document.querySelector('#continuePeriodSelection').addEventListener('click', function () {
+    const selection = state.periodSelection;
+    if (!selection || !selection.start || isPregnancyMode()) return;
+    openPeriodEditor(selection.start);
+    document.querySelector('#periodEnd').value = selection.end || selection.start;
+    state.periodSelection = null; renderCalendar();
+  });
   document.querySelectorAll('[data-view]').forEach(function (button) {
     button.addEventListener('click', function () {
       setView(button.dataset.view);
@@ -1874,28 +2479,41 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll('.lang').forEach(function (button) {
+  document.querySelectorAll('.lang, [data-language-choice]').forEach(function (button) {
     button.addEventListener('click', function () {
       applyLanguage(button.dataset.lang);
+      if (button.hasAttribute('data-language-choice')) closeLanguageDialog();
     });
   });
 
   document.querySelector('#profileButton').addEventListener('click', function () {
     setView('profile');
   });
-  document.querySelector('#profileLanguageButton').addEventListener('click', function () {
-    applyLanguage(state.lang === 'kk' ? 'ru' : 'kk');
+  document.querySelector('#profileLanguageButton').addEventListener('click', openLanguageDialog);
+  document.querySelector('#closeLanguage').addEventListener('click', closeLanguageDialog);
+  const languageModal = document.querySelector('#languageModal');
+  languageModal.addEventListener('click', function (event) { if (event.target === languageModal) closeLanguageDialog(); });
+  languageModal.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab') return;
+    const first = document.querySelector('#closeLanguage');
+    const last = document.querySelector('[data-language-choice][data-lang="ru"]');
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
   document.querySelector('#notificationsButton').addEventListener('click', toggleNotifications);
   document.querySelector('#cycleSettingsButton').addEventListener('click', openCycleSettings);
   document.querySelector('#pregnancyButton').addEventListener('click', openPregnancyMode);
-  document.querySelector('#homePregnancyButton').addEventListener('click', openPregnancyMode);
   document.querySelector('#latePregnancyButton').addEventListener('click', openPregnancyMode);
   document.querySelector('#privateNoteButton').addEventListener('click', function () { openPrivateNoteEditor(selectedDateKey()); });
   document.querySelector('#closePrivateNote').addEventListener('click', function () { setModal(document.querySelector('#privateNoteModal'), false); });
   document.querySelector('#privateNoteForm').addEventListener('submit', savePrivateNote);
   document.querySelector('#deletePrivateNote').addEventListener('click', deletePrivateNote);
   document.querySelector('#privacyButton').addEventListener('click', togglePrivacy);
+  document.querySelector('#showPrivateData').addEventListener('click', togglePrivacy);
+  document.querySelector('#cycleSettingsPregnancy').addEventListener('click', function () {
+    setModal(cycleSettingsModal, false);
+    openPregnancyMode();
+  });
   document.querySelector('#clearData').addEventListener('click', openClearDataDialog);
   document.querySelector('#cancelClearData').addEventListener('click', closeClearDataDialog);
   document.querySelector('#confirmClearData').addEventListener('click', confirmClearData);
@@ -1933,20 +2551,20 @@ function bindEvents() {
   });
   document.querySelector('#closePeriodModal').addEventListener('click', function () { setModal(periodModal, false); });
   document.querySelector('#closeCycleSettings').addEventListener('click', function () { setModal(cycleSettingsModal, false); });
-  document.querySelector('#closePregnancy').addEventListener('click', function () { setModal(pregnancyModal, false); });
-  [registerModal, loginModal, periodModal, cycleSettingsModal, pregnancyModal, document.querySelector('#privateNoteModal')].forEach(function (modal) {
+  [registerModal, loginModal, periodModal, cycleSettingsModal, document.querySelector('#privateNoteModal')].forEach(function (modal) {
     modal.addEventListener('click', function (event) {
       if (event.target === modal) setModal(modal, false);
     });
   });
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
+      if (!languageModal.hidden) closeLanguageDialog();
       if (!clearDataModal.hidden) closeClearDataDialog();
       setModal(registerModal, false);
       setModal(loginModal, false);
       setModal(periodModal, false);
       setModal(cycleSettingsModal, false);
-      setModal(pregnancyModal, false);
+      if (!document.querySelector('#restoreBackupModal').hidden && !document.querySelector('#confirmRestore').disabled) cancelRestoreBackup();
       setModal(document.querySelector('#privateNoteModal'), false);
       setModal(onboardingModal, false);
     }
@@ -1960,7 +2578,8 @@ function bindEvents() {
   document.querySelector('#calculatePregnancy').addEventListener('click', calculatePregnancy);
   document.querySelector('#saveLog').addEventListener('click', saveLog);
   document.querySelector('#logPeriodButton').addEventListener('click', function () {
-    openPeriodEditor(dateKey(today));
+    if (isPregnancyMode()) { state.logDate = dateKey(today); fillLogForm(state.logDate); setView('log'); }
+    else openPeriodEditor(dateKey(today));
   });
   document.querySelector('#markSelectedPeriodButton').addEventListener('click', function () {
     openPeriodEditor(selectedDateKey());
@@ -2047,7 +2666,20 @@ function bindEvents() {
 }
 
 async function init() {
+  await loadBackendInfo();
   bindEvents();
+  if (state.authToken) {
+    try {
+      const user = await apiRequest('/api/auth/me');
+      localStorage.setItem('sana-user-id', String(user.id));
+      localStorage.setItem('sana-user-name', user.name);
+    } catch (error) {
+      if (error.status === 401) {
+        state.authToken = '';
+        ['sana-auth-token', 'sana-user-id', 'sana-user-name', 'sana-auth-expires'].forEach(function (key) { localStorage.removeItem(key); });
+      }
+    }
+  }
   const savedModel = localStorage.getItem('sana-ollama-model');
   if (savedModel) document.querySelector('#ollamaModel').value = savedModel;
   savePreferences();
@@ -2057,7 +2689,7 @@ async function init() {
   await loadTrackerData();
   await loadChatHistory();
   maybeSendCycleNotification();
-  if (!localStorage.getItem('sana-onboarding-done') && !state.periods.length) setModal(onboardingModal, true);
+  if (!state.demoMode && !localStorage.getItem('sana-onboarding-done') && !state.periods.length && !isPregnancyMode()) setModal(onboardingModal, true);
   checkOllama();
 }
 
@@ -2135,10 +2767,11 @@ Object.assign(copy.kk, {
 
   function currentWeekFromInput() {
     const value = document.querySelector('#pregnancyLastPeriod').value;
-    if (!value) return null;
+    if (!value || pregnancyInputError()) return null;
     const elapsed = Math.floor((dateFromKey(dateKey(today)) - dateFromKey(value)) / 86400000);
     if (!Number.isFinite(elapsed) || elapsed < 0) return null;
-    return Math.floor(elapsed / 7);
+    const week = Math.floor(elapsed / 7);
+    return week >= MIN_WEEK && week <= MAX_WEEK ? week : null;
   }
 
   function formatNumber(value) {
@@ -2212,24 +2845,8 @@ Object.assign(copy.kk, {
   // Кнопка «Рассчитать»: наш обработчик срабатывает после старого
   document.querySelector('#calculatePregnancy').addEventListener('click', syncBabySize);
 
-  // При открытии режима беременности: если дата уже есть, сразу считаем
-  ['#pregnancyButton', '#homePregnancyButton'].forEach(function (selector) {
-    const button = document.querySelector(selector);
-    if (!button) return;
-    button.addEventListener('click', function () {
-      setTimeout(function () {
-        if (document.querySelector('#pregnancyLastPeriod').value) {
-          document.querySelector('#calculatePregnancy').click();
-        } else {
-          baby.current = null;
-          renderBabySize();
-        }
-      }, 0);
-    });
-  });
-
   // Смена языка: перерисовываем названия
-  document.querySelectorAll('.lang').forEach(function (button) {
+  document.querySelectorAll('.lang, [data-language-choice]').forEach(function (button) {
     button.addEventListener('click', renderBabySize);
   });
   document.querySelector('#profileLanguageButton').addEventListener('click', renderBabySize);
@@ -2357,7 +2974,7 @@ Object.assign(copy.kk, {
   if (babyCard) new MutationObserver(renderWeekInfo).observe(babyCard, { attributes: true, attributeFilter: ['hidden'] });
 
   // Смена языка
-  document.querySelectorAll('.lang').forEach(function (button) {
+  document.querySelectorAll('.lang, [data-language-choice]').forEach(function (button) {
     button.addEventListener('click', renderWeekInfo);
   });
   document.querySelector('#profileLanguageButton').addEventListener('click', renderWeekInfo);

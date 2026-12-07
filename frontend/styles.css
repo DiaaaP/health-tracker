@@ -3,6 +3,44 @@
   --wash: #f8f1fb; --white: #fff; --line: rgba(75,38,94,.12); --shadow: 0 18px 55px rgba(69,31,91,.09);
   font-family: "Segoe UI",Inter,Arial,sans-serif; color: var(--ink); background: #f7f2fa; font-size: 16px;
 }
+
+/* Tracking modes extend the existing SANA palette and components. */
+.storage-status { color: var(--muted); font-size: 13px; line-height: 1.5; margin: -8px 0 18px; }
+.demo-panel { margin: 0 0 22px; padding: 16px 20px; background: var(--wash); border: 1px solid var(--line); border-radius: 18px; }
+.demo-panel strong { color: var(--plum); font-size: 14px; }
+.demo-accounts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.demo-accounts button { min-height: 40px; font-size: 13px; }
+.tracking-banner { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--wash); }
+.tracking-banner .eyebrow { margin: 0 0 5px; }
+.tracking-banner p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.tracking-banner button { flex-shrink: 0; }
+.calendar-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0; }
+.calendar-explainer { color: var(--muted); font-size: .78rem; line-height: 1.6; margin: 14px 0 0; }
+.calendar-selection { padding: 14px; margin: 12px 0 18px; background: var(--wash); border-radius: 14px; }
+.calendar-selection p { margin: 0 0 10px; font-size: .85rem; line-height: 1.5; }
+.calendar-selection > div { display: flex; gap: 12px; justify-content: flex-end; }
+.calendar-day.range-preview { background: var(--lilac) !important; box-shadow: inset 0 0 0 2px var(--plum-2); color: var(--plum); }
+.calendar-day.pregnancy-day, .home-calendar-day.pregnancy-day { background: #f0e5f7; color: var(--plum); }
+.calendar-day.due-date { box-shadow: inset 0 0 0 2px var(--plum-2); font-weight: 800; }
+.calendar-day.ovulation { outline: 2px dotted #659b8b; outline-offset: -4px; }
+.calendar-day.selected { box-shadow: inset 0 0 0 2px var(--plum); }
+.legend .pregnancy-dot, .home-calendar-legend .pregnancy-dot { background: #b690ce; border-radius: 50%; }
+.pregnancy-confirmation { display: flex !important; align-items: flex-start; gap: 10px; line-height: 1.6; margin: 18px 0 8px !important; }
+.pregnancy-confirmation input { width: 18px !important; height: 18px; flex: 0 0 18px; margin: 3px 0; accent-color: var(--plum); }
+.pregnancy-confirmation span { font-size: .83rem; }
+.tracking-end-confirm { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
+.tracking-end-confirm h3 { margin-top: 0; font-size: 1rem; }
+.tracking-end-confirm p { font-size: .83rem; line-height: 1.6; color: var(--muted); }
+#endPregnancy { margin-top: 12px; }
+.pregnancy-active .cycle-ring .ring-copy strong { font-size: 3rem; }
+.period-history-item:disabled { opacity: 1; cursor: default; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+@media (max-width: 680px) {
+  .tracking-banner { align-items: flex-start; padding: 14px; flex-direction: column; gap: 10px; }
+  .calendar-toolbar { flex-wrap: wrap; }
+  .tracking-end-confirm .modal-actions { flex-wrap: wrap; }
+}
 * {
   box-sizing: border-box;
 }
@@ -873,6 +911,7 @@ button, textarea {
 .auth-modal {
   width: min(440px,100%); position: relative; padding: 30px; border-radius: 24px;
   background: #fff; border: 1px solid var(--line); box-shadow: 0 28px 90px rgba(32,12,45,.28);
+  max-height: calc(100dvh - 40px); overflow-y: auto;
 }
 .auth-modal h2 {
   margin: 6px 42px 8px 0; font: 700 1.75rem/1.2 Georgia,serif;
@@ -880,6 +919,18 @@ button, textarea {
 .modal-description {
   margin: 0 0 22px; color: var(--muted); line-height: 1.5;
 }
+.language-options { display: grid; gap: 10px; }
+.language-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+  background: #fbf8fd; color: var(--ink); font: inherit; font-weight: 750; cursor: pointer;
+}
+.language-option.selected { border-color: var(--plum); background: var(--wash); color: var(--plum); }
+.language-check { visibility: hidden; }
+.language-option.selected .language-check { visibility: visible; }
+.language-option:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+#cycleSettingsForm :disabled { opacity: .65; cursor: not-allowed; }
+#privacyNotice { margin-bottom: 20px; }
 .modal-close {
   position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border: 1px solid var(--line);
   border-radius: 11px; background: #faf7fc; color: var(--plum); font-size: 1.4rem; cursor: pointer;
@@ -987,8 +1038,8 @@ button, textarea {
 .toast.show {
   opacity: 1; transform: translate(-50%,0);
 }
-.privacy-mode .sensitive {
-  filter: blur(7px); user-select: none;
+.privacy-mode :is(.view:not(#profileView), .profile-hero, .privacy-note, #cycleSettingsValue) {
+  filter: blur(10px); user-select: none;
 }
 @media (max-width:980px) {
   .app-shell {
@@ -1734,27 +1785,6 @@ button, textarea {
 #pregnancyView .preg-circle { background: conic-gradient(#35105c var(--pregnancy-progress, 0%), #eee6f5 0); }
 .pregnancy-hero-icon .ui-icon { width: 28px; height: 28px; }
 
-#homeView { padding-bottom: 72px; }
-.home-pregnancy-shortcut {
-  position: fixed;
-  right: max(24px, env(safe-area-inset-right));
-  bottom: max(24px, env(safe-area-inset-bottom));
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border-radius: 999px;
-  padding: 13px 20px;
-  box-shadow: 0 8px 24px rgba(59, 24, 95, .24);
-}
-@media (max-width: 760px) {
-  .home-pregnancy-shortcut {
-    right: 16px;
-    bottom: calc(86px + env(safe-area-inset-bottom));
-    padding: 12px 17px;
-  }
-}
-
 @media (max-width: 520px) {
   #pregnancyView.pregnancy-modal { max-height: 100dvh; height: 100dvh; border-radius: 0; padding: 18px; }
   #pregnancyView .pregnancy-hero { padding: 20px; }
@@ -1916,7 +1946,7 @@ button, textarea {
   .history-stat strong { font-size: 1.35rem; }
   .history-list-card { padding: 17px; }
   .history-cycle-details { display: grid; gap: 7px; }
-  .bottom-nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .bottom-nav { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
   .bottom-nav b { font-size: .58rem; }
 }
 
@@ -1928,6 +1958,17 @@ button, textarea {
   top: 5px; right: 5px; background: #b18acb; box-shadow: 0 0 0 2px rgba(255,255,255,.8);
 }
 .calendar-day.selected.has-private-note::before { background: #fff; }
+
+.calendar-day.predicted-period, .home-calendar-day.predicted-period {
+  border: 2px dashed #bd6489; box-shadow: none;
+}
+.legend .predicted-period-dot { border-style: dashed; }
+.calendar-detail-legend { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 12px; color: var(--muted); font-size: .72rem; }
+.calendar-detail-legend span { display: inline-flex; gap: 6px; align-items: center; }
+.calendar-detail-legend b { font-weight: 500; }
+.calendar-detail-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.ovulation-dot { border: 2px dotted #659b8b; }
+.diary-dot { background: #b56b92; }
 .private-note-summary { display: flex; align-items: center; gap: 9px; margin: -5px 0 17px; padding: 11px 13px; border-radius: 12px; background: #f5eff9; color: #68458a; font-size: .82rem; }
 .private-note-summary[hidden], .late-notice[hidden] { display: none; }
 .private-note-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #a77ac5; }
@@ -1936,3 +1977,12 @@ button, textarea {
 .late-notice p { margin: 5px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
 .late-notice .secondary-button { flex: 0 0 auto; white-space: normal; }
 @media (max-width: 600px) { .late-notice { align-items: stretch; flex-direction: column; } }
+
+/* Pregnancy is a normal page in both navigation layouts. */
+@media (max-width:680px) {
+  .bottom-nav button { min-height: 50px; padding: 7px 2px; min-width: 0; }
+  .bottom-nav b { overflow-wrap: anywhere; }
+}
+@media (max-width:360px) {
+  .bottom-nav { grid-template-columns: repeat(7,minmax(44px,1fr)); overflow-x: auto; }
+}

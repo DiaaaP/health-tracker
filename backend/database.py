@@ -71,6 +71,12 @@ def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_chat_user_id
                 ON chat_messages(user_id, id);
+            CREATE TABLE IF NOT EXISTS tracking_settings (
+                owner_key TEXT PRIMARY KEY,
+                mode TEXT NOT NULL DEFAULT 'cycle' CHECK(mode IN ('cycle', 'pregnancy')),
+                last_period_date TEXT,
+                cycle_resume_date TEXT
+            );
             """
         )
         _add_column_if_missing(
@@ -79,6 +85,13 @@ def init_db() -> None:
         _add_column_if_missing(
             connection, "periods", "user_id", "INTEGER REFERENCES users(id)"
         )
+        _add_column_if_missing(
+            connection, "periods", "flow", "TEXT NOT NULL DEFAULT 'medium'"
+        )
+        # Existing shared guest rows are retained as legacy, never assigned to
+        # whichever new browser happens to arrive first.
+        for table in ('daily_logs', 'periods'):
+            _add_column_if_missing(connection, table, 'guest_key', "TEXT NOT NULL DEFAULT 'legacy'")
         connection.executescript(
             """
             CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token_hash);
@@ -86,6 +99,8 @@ def init_db() -> None:
                 ON daily_logs(user_id, entry_date);
             CREATE INDEX IF NOT EXISTS idx_periods_owner_start
                 ON periods(user_id, start_date);
+            CREATE INDEX IF NOT EXISTS idx_logs_guest_date ON daily_logs(guest_key, entry_date);
+            CREATE INDEX IF NOT EXISTS idx_periods_guest_date ON periods(guest_key, start_date);
             """
         )
 

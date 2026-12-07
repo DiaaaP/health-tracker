@@ -1,6 +1,7 @@
 import os
 import csv
 import io
+from datetime import date, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -8,6 +9,7 @@ from fastapi.testclient import TestClient
 os.environ["SANA_START_OLLAMA"] = "0"
 
 from backend import database, main  # noqa: E402
+from backend.cycle import build_calendar  # noqa: E402
 
 
 @pytest.fixture
@@ -131,6 +133,41 @@ def test_period_update_and_calendar_forecast(client: TestClient):
     assert calendar["cycle_length"] == 28
     assert calendar["period_length"] == 5
     assert calendar["next_period_start"] is not None
+
+
+def test_delay_custom_settings_and_period_details(client: TestClient):
+    auth = register(client, "cycle-details@example.com")
+    headers = auth_headers(auth)
+    created = client.post(
+        "/api/periods",
+        headers=headers,
+        json={"start_date": "2026-09-01", "end_date": "2026-09-05", "flow": "heavy"},
+    )
+    assert created.status_code == 201
+    assert created.json()["flow"] == "heavy"
+
+    updated = client.patch(
+        f"/api/periods/{created.json()['id']}",
+        headers=headers,
+        json={"start_date": "2026-09-02", "end_date": "2026-09-06", "flow": "light"},
+    )
+    assert updated.status_code == 200
+    assert updated.json()["start_date"] == "2026-09-02"
+    assert updated.json()["flow"] == "light"
+
+    forecast = build_calendar(
+        [{"start_date": "2026-09-02", "end_date": "2026-09-06"}],
+        2026,
+        10,
+        today=date(2026, 10, 5),
+        preferred_cycle_length=30,
+        preferred_period_length=5,
+    )
+    assert forecast["expected_period_start"] == "2026-10-02"
+    assert forecast["late_days"] == 3
+    assert forecast["is_late"] is True
+    assert forecast["current_phase"] == "late"
+    assert forecast["calculation_source"] == "settings"
 
 
 def test_chat_history_persists_and_is_private(client):

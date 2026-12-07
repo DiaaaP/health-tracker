@@ -4,6 +4,8 @@ import io
 import json
 import logging
 import os
+import re
+import secrets
 import shutil
 import sqlite3
 import subprocess
@@ -26,14 +28,18 @@ try:
     )
     from .cycle import build_calendar
     from .database import get_connection, init_db, row_to_log, row_to_user
+    from .tracking import read_tracking, tracking_owner
+    from .guests import current_guest_key, guest_key
     from .schemas import (
         AuthResponse,
+        BackupRestore,
         ChatTurnCreate,
         DailyLog,
         DailyLogCreate,
         Period,
         PeriodCreate,
         PeriodUpdate,
+        TrackingSettings,
         UserLogin,
         UserRegister,
     )
@@ -41,14 +47,18 @@ except ImportError:
     from auth import create_session, hash_password, hash_session_token, verify_password
     from cycle import build_calendar
     from database import get_connection, init_db, row_to_log, row_to_user
+    from tracking import read_tracking, tracking_owner
+    from guests import current_guest_key, guest_key
     from schemas import (
         AuthResponse,
+        BackupRestore,
         ChatTurnCreate,
         DailyLog,
         DailyLogCreate,
         Period,
         PeriodCreate,
         PeriodUpdate,
+        TrackingSettings,
         UserLogin,
         UserRegister,
     )
@@ -127,15 +137,28 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title="Sana Health Tracker API",
     description="API for accounts, daily wellbeing and personal cycle records.",
-    version="0.2.0",
+    version="0.4.0",
     lifespan=lifespan,
 )
 
 
 @app.middleware("http")
 async def disable_frontend_cache(request, call_next):
-    response = await call_next(request)
-    if not request.url.path.startswith("/api/"):
+    identity = request.cookies.get('sana_guest', '')
+    fresh = not re.fullmatch(r'[0-9a-f]{64}', identity)
+    if fresh:
+        identity = secrets.token_hex(32)
+    context_token = guest_key.set(identity)
+    try:
+        response = await call_next(request)
+    finally:
+        guest_key.reset(context_token)
+    if fresh:
+        response.set_cookie('sana_guest', identity, httponly=True, samesite='lax',
+                            secure=request.url.scheme == 'https', max_age=60*60*24*365)
+    if request.url.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+    else:
         response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -176,7 +199,7 @@ def require_user(user: dict | None = Depends(get_optional_user)) -> dict:
 
 def owner_filter(user: dict | None) -> tuple[str, tuple]:
     if user is None:
-        return "user_id IS NULL", ()
+        return "user_id IS NULL AND guest_key = ?", (current_guest_key(),)
     return "user_id = ?", (user["id"],)
 
 
@@ -190,8 +213,64 @@ def issue_session(connection: sqlite3.Connection, user_id: int) -> tuple[str, st
 
 
 @app.get("/api/health")
-def health_check() -> dict[str, str]:
-    return {"status": "ok", "service": "sana-api"}
+def health_check() -> dict:
+    # Also verifies that the selected SQLite database is readable.
+    with get_connection() as connection:
+        connection.execute('SELECT 1 FROM tracking_settings LIMIT 1').fetchone()
+        filename = connection.execute('PRAGMA database_list').fetchone()['file']
+    return {"status": "ok", "service": "sana-api", 'storage': 'sqlite',
+            'demo_mode': os.getenv('SANA_DEMO', '0') == '1', 'version': app.version,
+            'instance': hash_session_token(Path(filename).resolve().as_posix())[:16]}
+
+
+@app.get('/api/tracking')
+def get_tracking(user: dict | None = Depends(get_optional_user)):
+    with get_connection() as connection:
+        return read_tracking(connection, user)
+
+
+@app.put('/api/tracking')
+def save_tracking(payload: TrackingSettings, user: dict | None = Depends(get_optional_user)):
+    with get_connection() as connection:
+        previous = read_tracking(connection, user)
+        resume = previous['cycle_resume_date']
+        if payload.mode == 'cycle' and payload.cycle_resume_date:
+            resume = max(resume or '', payload.cycle_resume_date.isoformat())
+        if previous['mode'] == 'pregnancy' and payload.mode == 'cycle':
+            resume = date.today().isoformat()
+        lmp = (payload.last_period_date.isoformat() if payload.last_period_date
+               else previous['last_period_date'])
+        connection.execute(
+            'INSERT INTO tracking_settings (owner_key, mode, last_period_date, cycle_resume_date) '
+            'VALUES (?, ?, ?, ?) ON CONFLICT(owner_key) DO UPDATE SET '
+            'mode = excluded.mode, last_period_date = excluded.last_period_date, '
+            'cycle_resume_date = excluded.cycle_resume_date',
+            (tracking_owner(user), payload.mode, lmp, resume),
+        )
+        return read_tracking(connection, user)
+
+
+def require_cycle_mode(connection, user):
+    if read_tracking(connection, user)['mode'] == 'pregnancy':
+        raise HTTPException(status_code=409, detail='pregnancy_mode')
+
+
+def validate_period_dates(start: date, end: date | None):
+    if start > date.today() or (end and end > date.today()):
+        raise HTTPException(status_code=422, detail='period_future')
+    if end and (end < start or (end-start).days >= 10):
+        raise HTTPException(status_code=422, detail='period_range')
+
+
+def require_nonoverlapping_period(connection, user, start, end, exclude_id=None):
+    where, params = owner_filter(user)
+    conflict = connection.execute(
+        f'SELECT id FROM periods WHERE {where} AND start_date <= ? '
+        'AND COALESCE(end_date, start_date) >= ? AND id != ?',
+        params + ((end or start).isoformat(), start.isoformat(), exclude_id or -1),
+    ).fetchone()
+    if conflict:
+        raise HTTPException(status_code=409, detail='period_overlap')
 
 
 @app.post(
@@ -381,10 +460,10 @@ def create_log(
             cursor = connection.execute(
                 """
                 INSERT INTO daily_logs
-                    (entry_date, mood, energy, symptoms, notes, user_id)
-                VALUES (?, ?, ?, ?, ?, ?)
+                    (entry_date, mood, energy, symptoms, notes, user_id, guest_key)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
-                (payload.entry_date.isoformat(),) + values + (user_id,),
+                (payload.entry_date.isoformat(),) + values + (user_id, current_guest_key()),
             )
             log_id = cursor.lastrowid
         row = connection.execute(
@@ -430,6 +509,8 @@ def create_period(
     where, owner_params = owner_filter(user)
     user_id = user["id"] if user else None
     with get_connection() as connection:
+        require_cycle_mode(connection, user)
+        validate_period_dates(payload.start_date, payload.end_date)
         start_date = payload.start_date.isoformat()
         end_date = payload.end_date.isoformat() if payload.end_date else None
         existing = connection.execute(
@@ -437,16 +518,18 @@ def create_period(
             "ORDER BY id DESC LIMIT 1",
             (start_date,) + owner_params,
         ).fetchone()
+        require_nonoverlapping_period(connection, user, payload.start_date, payload.end_date,
+                                      existing['id'] if existing else None)
         if existing:
             connection.execute(
-                "UPDATE periods SET end_date = ? WHERE id = ?",
-                (end_date, existing["id"]),
+                "UPDATE periods SET end_date = ?, flow = ? WHERE id = ?",
+                (end_date, payload.flow, existing["id"]),
             )
             period_id = existing["id"]
         else:
             cursor = connection.execute(
-                "INSERT INTO periods (start_date, end_date, user_id) VALUES (?, ?, ?)",
-                (start_date, end_date, user_id),
+                "INSERT INTO periods (start_date, end_date, flow, user_id, guest_key) VALUES (?, ?, ?, ?, ?)",
+                (start_date, end_date, payload.flow, user_id, current_guest_key()),
             )
             period_id = cursor.lastrowid
         row = connection.execute(
@@ -465,22 +548,34 @@ def update_period(
 ):
     where, params = owner_filter(user)
     with get_connection() as connection:
+        require_cycle_mode(connection, user)
         current = connection.execute(
             f"SELECT * FROM periods WHERE id = ? AND {where}",
             (period_id,) + params,
         ).fetchone()
         if current is None:
             raise HTTPException(status_code=404, detail="Period was not found")
-        if payload.end_date and payload.end_date < date.fromisoformat(
-            current["start_date"]
-        ):
+        changes = payload.model_dump(exclude_unset=True)
+        start_date = changes.get("start_date") or date.fromisoformat(current["start_date"])
+        end_date = changes.get("end_date") if "end_date" in changes else (
+            date.fromisoformat(current["end_date"]) if current["end_date"] else None
+        )
+        if end_date and end_date < start_date:
             raise HTTPException(
                 status_code=422,
                 detail="end_date cannot be earlier than start_date",
             )
+        flow = changes.get("flow") or current["flow"]
+        validate_period_dates(start_date, end_date)
+        require_nonoverlapping_period(connection, user, start_date, end_date, period_id)
         connection.execute(
-            "UPDATE periods SET end_date = ? WHERE id = ?",
-            (payload.end_date.isoformat() if payload.end_date else None, period_id),
+            "UPDATE periods SET start_date = ?, end_date = ?, flow = ? WHERE id = ?",
+            (
+                start_date.isoformat(),
+                end_date.isoformat() if end_date else None,
+                flow,
+                period_id,
+            ),
         )
         row = connection.execute(
             "SELECT * FROM periods WHERE id = ?", (period_id,)
@@ -495,6 +590,7 @@ def delete_period(
 ) -> Response:
     where, params = owner_filter(user)
     with get_connection() as connection:
+        require_cycle_mode(connection, user)
         cursor = connection.execute(
             f"DELETE FROM periods WHERE id = ? AND {where}", (period_id,) + params
         )
@@ -507,6 +603,8 @@ def delete_period(
 def get_calendar(
     year: int | None = Query(default=None, ge=2000, le=2100),
     month: int | None = Query(default=None, ge=1, le=12),
+    cycle_length: int | None = Query(default=None, ge=21, le=45),
+    period_length: int | None = Query(default=None, ge=1, le=10),
     user: dict | None = Depends(get_optional_user),
 ):
     current_date = date.today()
@@ -515,7 +613,15 @@ def get_calendar(
         rows = connection.execute(
             f"SELECT * FROM periods WHERE {where} ORDER BY start_date, id", params
         ).fetchall()
-    return build_calendar(rows, year or current_date.year, month or current_date.month)
+        tracking = read_tracking(connection, user)
+    return build_calendar(
+        rows,
+        year or current_date.year,
+        month or current_date.month,
+        preferred_cycle_length=cycle_length,
+        preferred_period_length=period_length,
+        tracking=tracking,
+    )
 
 
 @app.get("/api/summary")
@@ -528,6 +634,7 @@ def get_summary(user: dict | None = Depends(get_optional_user)) -> dict:
         period_rows = connection.execute(
             f"SELECT * FROM periods WHERE {where} ORDER BY start_date", params
         ).fetchall()
+        tracking = read_tracking(connection, user)
 
     logs = [row_to_log(row) for row in log_rows]
     mood_counts = Counter(log["mood"] for log in logs)
@@ -538,7 +645,7 @@ def get_summary(user: dict | None = Depends(get_optional_user)) -> dict:
         for symptom in log["symptoms"]
         if symptom != "none"
     )
-    calendar = build_calendar(period_rows, date.today().year, date.today().month)
+    calendar = build_calendar(period_rows, date.today().year, date.today().month, tracking=tracking)
     return {
         "logs_count": len(logs),
         "periods_count": len(period_rows),
@@ -550,7 +657,8 @@ def get_summary(user: dict | None = Depends(get_optional_user)) -> dict:
         "cycle_length": calendar["cycle_length"] if calendar["has_data"] else None,
         "period_length": calendar["period_length"] if calendar["has_data"] else None,
         "current_phase": calendar["current_phase"],
-        "status": "ready" if logs and period_rows else "needs_more_data",
+        "tracking_mode": tracking['mode'],
+        "status": "ready" if logs and (period_rows or tracking['mode'] == 'pregnancy') else "needs_more_data",
     }
 
 
@@ -562,7 +670,51 @@ def clear_tracker_data(
     with get_connection() as connection:
         connection.execute(f"DELETE FROM daily_logs WHERE {where}", params)
         connection.execute(f"DELETE FROM periods WHERE {where}", params)
+        connection.execute('DELETE FROM tracking_settings WHERE owner_key = ?', (tracking_owner(user),))
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.get('/api/backup')
+def export_backup(user: dict | None = Depends(get_optional_user)):
+    where, params = owner_filter(user)
+    with get_connection() as connection:
+        logs = connection.execute(f'SELECT * FROM daily_logs WHERE {where} ORDER BY entry_date', params).fetchall()
+        periods = connection.execute(f'SELECT * FROM periods WHERE {where} ORDER BY start_date', params).fetchall()
+        tracking = read_tracking(connection, user)
+    return {'format': 'sana-backup', 'version': 2,
+            'exported_at': datetime.now(timezone.utc).isoformat(),
+            'logs': [DailyLog.model_validate(row_to_log(row)).model_dump(mode='json') for row in logs],
+            'periods': [Period.model_validate(dict(row)).model_dump(mode='json') for row in periods], 'tracking': tracking}
+
+
+@app.post('/api/backup/restore')
+def restore_backup(payload: BackupRestore, user: dict | None = Depends(get_optional_user)):
+    """Validate the entire document first, then replace this owner's data atomically."""
+    where, params = owner_filter(user)
+    user_id = user['id'] if user else None
+    with get_connection() as connection:
+        connection.execute('BEGIN IMMEDIATE')
+        connection.execute(f'DELETE FROM daily_logs WHERE {where}', params)
+        connection.execute(f'DELETE FROM periods WHERE {where}', params)
+        connection.executemany(
+            'INSERT INTO daily_logs (entry_date, mood, energy, symptoms, notes, user_id, guest_key) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [(log.entry_date.isoformat(), log.mood, log.energy, json.dumps(log.symptoms, ensure_ascii=False),
+              log.notes, user_id, current_guest_key()) for log in payload.logs],
+        )
+        connection.executemany(
+            'INSERT INTO periods (start_date, end_date, flow, user_id, guest_key) VALUES (?, ?, ?, ?, ?)',
+            [(period.start_date.isoformat(), period.end_date.isoformat() if period.end_date else None,
+              period.flow, user_id, current_guest_key()) for period in payload.periods],
+        )
+        settings = payload.tracking
+        connection.execute(
+            'INSERT INTO tracking_settings (owner_key, mode, last_period_date, cycle_resume_date) VALUES (?, ?, ?, ?) '
+            'ON CONFLICT(owner_key) DO UPDATE SET mode=excluded.mode, last_period_date=excluded.last_period_date, cycle_resume_date=excluded.cycle_resume_date',
+            (tracking_owner(user), settings.mode,
+             settings.last_period_date.isoformat() if settings.last_period_date else None,
+             settings.cycle_resume_date.isoformat() if settings.cycle_resume_date else None),
+        )
+    return {'status': 'restored', 'logs_count': len(payload.logs), 'periods_count': len(payload.periods)}
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

@@ -34,6 +34,8 @@ jobs:
         run: node tests/check_profile_identity.cjs
       - name: Check deletion confirmation and analytics actions
         run: node tests/check_hci_ux.cjs
+      - name: Check save failures, account isolation and backup restoration
+        run: node tests/check_presentation_ready.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Choose a unique artifact name

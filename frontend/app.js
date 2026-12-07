@@ -1,6 +1,6 @@
 const copy={
-kk:{navHome:'Басты',navCalendar:'Күнтізбе',navInsights:'Талдау',navProfile:'Профиль',currentCycle:'Қазіргі цикл',cycleStatus:'Денеңіздің ырғағы',details:'Толығырақ',ovulationPhase:'Овуляция кезеңі',dayOfCycle:'цикл күні',nextPeriod:'Келесі етеккірге 14 күн',fertility:'Құнарлылық',highPhase:'Жоғары фаза',fertileDates:'13–18 қыркүйек',cycleLength:'Цикл ұзақтығы',days:'күн',regularRhythm:'Тұрақты ырғақ',markPeriod:'Етеккірді белгілеу',dailyCheck:'Күнделікті белгі',howFeel:'Өзіңізді қалай сезінесіз?',happy:'Қуанышты',calm:'Сабырлы',sensitive:'Сезімтал',sad:'Мұңды',angry:'Ашулы',addSymptoms:'Белгілерді қосу',todayTip:'Бүгінгі кеңес',listenBody:'Денеңізді тыңдаңыз',tipText:'Қуат деңгейі жоғары болуы мүмкін. Жайлы қозғалыс пен жеткілікті су ішуге көңіл бөліңіз.',weekOverview:'Апта көрінісі',rhythm:'Сіздің ырғағыңыз',privacyShort:'Деректер осы құрылғыда сақталады',cycleCalendar:'Цикл күнтізбесі',period:'Етеккір',fertileWindow:'Қолайлы кезең',today:'Бүгін',selectedDay:'Таңдалған күн',chooseDay:'Күнді таңдаңыз',highChance:'Ықтималдық жоғары',prediction:'Болжам',nextPeriodDate:'29 қыркүйек',loggedMood:'Көңіл-күй',energy:'Күш-қуат',logThisDay:'Осы күнді белгілеу',cycleAnalysis:'Цикл талдауы',stableCycle:'Соңғы 3 цикл тұрақты',analysisText:'Сіздің орташа цикліңіз 28 күн. Ұзақтықтағы ауытқу 2 күннен аспайды.',avgDays:'орташа күн',avgPeriod:'етеккір күні',wellbeing:'Хал-жағдай',energyPattern:'Қуат үлгісі',observation:'Бақылау',headachePattern:'Бас ауруы цикл соңында жиілейді',observeText:'Келесі екі циклде бақылауды жалғастырыңыз. Қатты немесе әдеттен тыс ауырсыну болса, дәрігерге жүгініңіз.',account:'Аккаунт',createAccount:'Аккаунт құру',createAccountShort:'Деректеріңізді тіркеңіз',createAccountDescription:'Жазбаларды сақтау үшін қысқа тіркеуден өтіңіз.',fullName:'Аты-жөніңіз',namePlaceholder:'Атыңыз',email:'Email',password:'Құпиясөз',passwordPlaceholder:'Кемінде 8 таңба',register:'Тіркелу',registering:'Тіркелуде...',registrationSuccess:'Аккаунт сәтті құрылды',emailExists:'Бұл email бұрын тіркелген',registrationFailed:'Тіркелу кезінде қате шықты',backendRequired:'Тіркелу үшін жергілікті серверді іске қосыңыз',loginAccount:'Аккаунтқа кіру',loginAccountShort:'Email және құпиясөз арқылы',loginDescription:'Тіркелген email мен құпиясөзді енгізіңіз.',login:'Кіру',loggingIn:'Кіруде...',loginSuccess:'Аккаунтқа сәтті кірдіңіз',invalidLogin:'Email немесе құпиясөз қате',loginFailed:'Кіру кезінде қате шықты',logoutAccount:'Аккаунттан шығу',logoutAccountShort:'Қонақ режиміне өту',yourProfile:'Сіздің профиліңіз',cycleMode:'Циклді бақылау режимі',notifications:'Хабарламалар',notificationsDesc:'Етеккір және цикл болжамдары',language:'Тіл',privacy:'Құпиялылық',localStorage:'Осы құрылғыда сақтау',privateDiary:'Жеке күнделік',privacyText:'Бұл демонстрация енгізілген деректерді браузердің жергілікті жадында сақтайды. Ортақ құрылғыда қолдансаңыз, жазбаларды тазалаңыз.',clearData:'Деректерді тазалау',medicalNote:'Sana медициналық диагноз қоймайды. Денсаулығыңызға қатысты сұрақтар болса, дәрігермен кеңесіңіз.',dailyLog:'Күнделікті журнал',howFeelToday:'Бүгін өзіңізді қалай сезінесіз?',mood:'Көңіл-күй',symptoms:'Белгілер',pain:'Ауырсыну',headache:'Бас ауруы',bloating:'Іш кебуі',skin:'Бөртпе',backPain:'Бел ауруы',none:'Ешқандай',low:'Төмен',medium:'Орташа',high:'Жоғары',notes:'Жазбалар',noteTemplate:'Үлгі',templateText:'Көңіл-күй: \nБелгілер: \nҚосымша: ',notesPlaceholder:'Өзіңіз үшін қысқа жазба қалдырыңыз...',saveToday:'Бүгінгіні сақтау',saved:'Сақталды',periodSaved:'Етеккір күні белгіленді',cleared:'Деректер тазаланды'},
-ru:{navHome:'Главная',navCalendar:'Календарь',navInsights:'Аналитика',navProfile:'Профиль',currentCycle:'Текущий цикл',cycleStatus:'Ритм вашего тела',details:'Подробнее',ovulationPhase:'Фаза овуляции',dayOfCycle:'день цикла',nextPeriod:'До следующей менструации 14 дней',fertility:'Фертильность',highPhase:'Высокая фаза',fertileDates:'13–18 сентября',cycleLength:'Длина цикла',days:'дней',regularRhythm:'Стабильный ритм',markPeriod:'Отметить менструацию',dailyCheck:'Ежедневная отметка',howFeel:'Как вы себя чувствуете?',happy:'Радостно',calm:'Спокойно',sensitive:'Чувствительно',sad:'Грустно',angry:'Раздражённо',addSymptoms:'Добавить симптомы',todayTip:'Совет на сегодня',listenBody:'Прислушайтесь к телу',tipText:'Уровень энергии может быть выше обычного. Выберите комфортную активность и не забывайте пить воду.',weekOverview:'Обзор недели',rhythm:'Ваш ритм',privacyShort:'Данные хранятся на этом устройстве',cycleCalendar:'Календарь цикла',period:'Менструация',fertileWindow:'Фертильное окно',today:'Сегодня',selectedDay:'Выбранный день',chooseDay:'Выберите день',highChance:'Высокая вероятность',prediction:'Прогноз',nextPeriodDate:'29 сентября',loggedMood:'Настроение',energy:'Энергия',logThisDay:'Отметить этот день',cycleAnalysis:'Анализ цикла',stableCycle:'Последние 3 цикла стабильны',analysisText:'Средняя длина цикла — 28 дней. Отклонение не превышает 2 дней.',avgDays:'дней в среднем',avgPeriod:'дней менструации',wellbeing:'Самочувствие',energyPattern:'Динамика энергии',observation:'Наблюдение',headachePattern:'Головная боль чаще в конце цикла',observeText:'Продолжайте наблюдение ещё два цикла. При сильной или необычной боли обратитесь к врачу.',account:'Аккаунт',createAccount:'Создать аккаунт',createAccountShort:'Зарегистрируйте свои данные',createAccountDescription:'Пройдите короткую регистрацию для сохранения записей.',fullName:'Ваше имя',namePlaceholder:'Ваше имя',email:'Email',password:'Пароль',passwordPlaceholder:'Минимум 8 символов',register:'Зарегистрироваться',registering:'Регистрация...',registrationSuccess:'Аккаунт успешно создан',emailExists:'Этот email уже зарегистрирован',registrationFailed:'Не удалось зарегистрироваться',backendRequired:'Для регистрации запустите локальный сервер',loginAccount:'Войти в аккаунт',loginAccountShort:'По email и паролю',loginDescription:'Введите email и пароль, указанные при регистрации.',login:'Войти',loggingIn:'Входим...',loginSuccess:'Вы успешно вошли в аккаунт',invalidLogin:'Неверный email или пароль',loginFailed:'Не удалось войти в аккаунт',logoutAccount:'Выйти из аккаунта',logoutAccountShort:'Перейти в гостевой режим',yourProfile:'Ваш профиль',cycleMode:'Режим отслеживания цикла',notifications:'Уведомления',notificationsDesc:'Прогнозы цикла и менструации',language:'Язык',privacy:'Конфиденциальность',localStorage:'Хранение на этом устройстве',privateDiary:'Личный дневник',privacyText:'Демонстрация сохраняет введённые данные в локальной памяти браузера. Очистите записи, если используете общее устройство.',clearData:'Очистить данные',medicalNote:'Sana не ставит медицинские диагнозы. По вопросам здоровья проконсультируйтесь с врачом.',dailyLog:'Ежедневный журнал',howFeelToday:'Как вы себя чувствуете сегодня?',mood:'Настроение',symptoms:'Симптомы',pain:'Боль',headache:'Головная боль',bloating:'Вздутие',skin:'Высыпания',backPain:'Боль в пояснице',none:'Нет симптомов',low:'Низкая',medium:'Средняя',high:'Высокая',notes:'Заметки',noteTemplate:'Шаблон',templateText:'Настроение: \nСимптомы: \nДополнительно: ',notesPlaceholder:'Оставьте короткую заметку для себя...',saveToday:'Сохранить запись',saved:'Сохранено',periodSaved:'День менструации отмечен',cleared:'Данные очищены'}
+kk:{navHome:'Басты',navCalendar:'Күнтізбе',navInsights:'Талдау',navProfile:'Профиль',currentCycle:'Қазіргі цикл',cycleStatus:'Денеңіздің ырғағы',details:'Толығырақ',ovulationPhase:'Овуляция кезеңі',dayOfCycle:'цикл күні',nextPeriod:'Келесі етеккірге 14 күн',fertility:'Құнарлылық',highPhase:'Жоғары фаза',fertileDates:'13–18 қыркүйек',cycleLength:'Цикл ұзақтығы',days:'күн',regularRhythm:'Тұрақты ырғақ',markPeriod:'Етеккірді белгілеу',dailyCheck:'Күнделікті белгі',howFeel:'Өзіңізді қалай сезінесіз?',happy:'Қуанышты',calm:'Сабырлы',sensitive:'Сезімтал',sad:'Мұңды',angry:'Ашулы',addSymptoms:'Белгілерді қосу',todayTip:'Бүгінгі кеңес',listenBody:'Денеңізді тыңдаңыз',tipText:'Қуат деңгейі жоғары болуы мүмкін. Жайлы қозғалыс пен жеткілікті су ішуге көңіл бөліңіз.',weekOverview:'Апта көрінісі',rhythm:'Сіздің ырғағыңыз',privacyShort:'Деректер осы құрылғыда сақталады',cycleCalendar:'Цикл күнтізбесі',period:'Етеккір',fertileWindow:'Қолайлы кезең',today:'Бүгін',selectedDay:'Таңдалған күн',chooseDay:'Күнді таңдаңыз',highChance:'Ықтималдық жоғары',prediction:'Болжам',nextPeriodDate:'29 қыркүйек',loggedMood:'Көңіл-күй',energy:'Күш-қуат',logThisDay:'Осы күнді белгілеу',cycleAnalysis:'Цикл талдауы',stableCycle:'Соңғы 3 цикл тұрақты',analysisText:'Сіздің орташа цикліңіз 28 күн. Ұзақтықтағы ауытқу 2 күннен аспайды.',avgDays:'орташа күн',avgPeriod:'етеккір күні',wellbeing:'Хал-жағдай',energyPattern:'Қуат үлгісі',observation:'Бақылау',headachePattern:'Бас ауруы цикл соңында жиілейді',observeText:'Келесі екі циклде бақылауды жалғастырыңыз. Қатты немесе әдеттен тыс ауырсыну болса, дәрігерге жүгініңіз.',account:'Аккаунт',createAccount:'Аккаунт құру',createAccountShort:'Деректеріңізді тіркеңіз',createAccountDescription:'Жазбаларды сақтау үшін қысқа тіркеуден өтіңіз.',fullName:'Аты-жөніңіз',namePlaceholder:'Атыңыз',email:'Email',password:'Құпиясөз',passwordPlaceholder:'Кемінде 8 таңба',register:'Тіркелу',registering:'Тіркелуде...',registrationSuccess:'Аккаунт сәтті құрылды',emailExists:'Бұл email бұрын тіркелген',registrationFailed:'Тіркелу кезінде қате шықты',backendRequired:'Тіркелу үшін жергілікті серверді іске қосыңыз',loginAccount:'Аккаунтқа кіру',loginAccountShort:'Email және құпиясөз арқылы',loginDescription:'Тіркелген email мен құпиясөзді енгізіңіз.',login:'Кіру',loggingIn:'Кіруде...',loginSuccess:'Аккаунтқа сәтті кірдіңіз',invalidLogin:'Email немесе құпиясөз қате',loginFailed:'Кіру кезінде қате шықты',logoutAccount:'Аккаунттан шығу',logoutAccountShort:'Қонақ режиміне өту',yourProfile:'Сіздің профиліңіз',cycleMode:'Циклді бақылау режимі',notifications:'Хабарламалар',notificationsDesc:'Етеккір және цикл болжамдары',language:'Тіл',chooseLanguage:'Тілді таңдаңыз',privacy:'Құпиялылық',localStorage:'Осы құрылғыда сақтау',privateDiary:'Жеке күнделік',privacyText:'Бұл демонстрация енгізілген деректерді браузердің жергілікті жадында сақтайды. Ортақ құрылғыда қолдансаңыз, жазбаларды тазалаңыз.',clearData:'Деректерді тазалау',medicalNote:'Sana медициналық диагноз қоймайды. Денсаулығыңызға қатысты сұрақтар болса, дәрігермен кеңесіңіз.',dailyLog:'Күнделікті журнал',howFeelToday:'Бүгін өзіңізді қалай сезінесіз?',mood:'Көңіл-күй',symptoms:'Белгілер',pain:'Ауырсыну',headache:'Бас ауруы',bloating:'Іш кебуі',skin:'Бөртпе',backPain:'Бел ауруы',none:'Ешқандай',low:'Төмен',medium:'Орташа',high:'Жоғары',notes:'Жазбалар',noteTemplate:'Үлгі',templateText:'Көңіл-күй: \nБелгілер: \nҚосымша: ',notesPlaceholder:'Өзіңіз үшін қысқа жазба қалдырыңыз...',saveToday:'Бүгінгіні сақтау',saved:'Сақталды',periodSaved:'Етеккір күні белгіленді',cleared:'Деректер тазаланды'},
+ru:{navHome:'Главная',navCalendar:'Календарь',navInsights:'Аналитика',navProfile:'Профиль',currentCycle:'Текущий цикл',cycleStatus:'Ритм вашего тела',details:'Подробнее',ovulationPhase:'Фаза овуляции',dayOfCycle:'день цикла',nextPeriod:'До следующей менструации 14 дней',fertility:'Фертильность',highPhase:'Высокая фаза',fertileDates:'13–18 сентября',cycleLength:'Длина цикла',days:'дней',regularRhythm:'Стабильный ритм',markPeriod:'Отметить менструацию',dailyCheck:'Ежедневная отметка',howFeel:'Как вы себя чувствуете?',happy:'Радостно',calm:'Спокойно',sensitive:'Чувствительно',sad:'Грустно',angry:'Раздражённо',addSymptoms:'Добавить симптомы',todayTip:'Совет на сегодня',listenBody:'Прислушайтесь к телу',tipText:'Уровень энергии может быть выше обычного. Выберите комфортную активность и не забывайте пить воду.',weekOverview:'Обзор недели',rhythm:'Ваш ритм',privacyShort:'Данные хранятся на этом устройстве',cycleCalendar:'Календарь цикла',period:'Менструация',fertileWindow:'Фертильное окно',today:'Сегодня',selectedDay:'Выбранный день',chooseDay:'Выберите день',highChance:'Высокая вероятность',prediction:'Прогноз',nextPeriodDate:'29 сентября',loggedMood:'Настроение',energy:'Энергия',logThisDay:'Отметить этот день',cycleAnalysis:'Анализ цикла',stableCycle:'Последние 3 цикла стабильны',analysisText:'Средняя длина цикла — 28 дней. Отклонение не превышает 2 дней.',avgDays:'дней в среднем',avgPeriod:'дней менструации',wellbeing:'Самочувствие',energyPattern:'Динамика энергии',observation:'Наблюдение',headachePattern:'Головная боль чаще в конце цикла',observeText:'Продолжайте наблюдение ещё два цикла. При сильной или необычной боли обратитесь к врачу.',account:'Аккаунт',createAccount:'Создать аккаунт',createAccountShort:'Зарегистрируйте свои данные',createAccountDescription:'Пройдите короткую регистрацию для сохранения записей.',fullName:'Ваше имя',namePlaceholder:'Ваше имя',email:'Email',password:'Пароль',passwordPlaceholder:'Минимум 8 символов',register:'Зарегистрироваться',registering:'Регистрация...',registrationSuccess:'Аккаунт успешно создан',emailExists:'Этот email уже зарегистрирован',registrationFailed:'Не удалось зарегистрироваться',backendRequired:'Для регистрации запустите локальный сервер',loginAccount:'Войти в аккаунт',loginAccountShort:'По email и паролю',loginDescription:'Введите email и пароль, указанные при регистрации.',login:'Войти',loggingIn:'Входим...',loginSuccess:'Вы успешно вошли в аккаунт',invalidLogin:'Неверный email или пароль',loginFailed:'Не удалось войти в аккаунт',logoutAccount:'Выйти из аккаунта',logoutAccountShort:'Перейти в гостевой режим',yourProfile:'Ваш профиль',cycleMode:'Режим отслеживания цикла',notifications:'Уведомления',notificationsDesc:'Прогнозы цикла и менструации',language:'Язык',chooseLanguage:'Выберите язык',privacy:'Конфиденциальность',localStorage:'Хранение на этом устройстве',privateDiary:'Личный дневник',privacyText:'Демонстрация сохраняет введённые данные в локальной памяти браузера. Очистите записи, если используете общее устройство.',clearData:'Очистить данные',medicalNote:'Sana не ставит медицинские диагнозы. По вопросам здоровья проконсультируйтесь с врачом.',dailyLog:'Ежедневный журнал',howFeelToday:'Как вы себя чувствуете сегодня?',mood:'Настроение',symptoms:'Симптомы',pain:'Боль',headache:'Головная боль',bloating:'Вздутие',skin:'Высыпания',backPain:'Боль в пояснице',none:'Нет симптомов',low:'Низкая',medium:'Средняя',high:'Высокая',notes:'Заметки',noteTemplate:'Шаблон',templateText:'Настроение: \nСимптомы: \nДополнительно: ',notesPlaceholder:'Оставьте короткую заметку для себя...',saveToday:'Сохранить запись',saved:'Сохранено',periodSaved:'День менструации отмечен',cleared:'Данные очищены'}
 };
 
 Object.assign(copy.kk, {
@@ -450,7 +450,8 @@ async function exportBackup() {
   }
   const backup = Object.assign({}, records, {
     format: 'sana-backup', version: 2, exported_at: new Date().toISOString(),
-    preferences: state.preferences, privateNotes: state.privateNotes
+    preferences: state.preferences, privateNotes: state.privateNotes,
+    pregnancyChecklist: readPregnancyChecklist()
   });
   downloadBlob(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }), 'sana-backup-' + dateKey(today) + '.json');
   showToast(t('backupExported'));
@@ -479,6 +480,7 @@ function validateBackup(backup) {
   if (raw.mode === 'pregnancy' && (tracking.mode !== 'pregnancy' || SanaTracking.difference(raw.last_period_date, dateKey(today)) < 0 || SanaTracking.difference(raw.last_period_date, dateKey(today)) > 301)) throw new Error('Invalid pregnancy');
   if (raw.cycle_resume_date && (!SanaTracking.parse(raw.cycle_resume_date) || raw.cycle_resume_date > dateKey(today))) throw new Error('Invalid resume date');
   backup.tracking = tracking;
+  if (backup.pregnancyChecklist !== undefined && (!backup.pregnancyChecklist || typeof backup.pregnancyChecklist !== 'object' || Array.isArray(backup.pregnancyChecklist) || Object.values(backup.pregnancyChecklist).some(function (value) { return typeof value !== 'boolean'; }))) throw new Error('Invalid checklist');
   return backup;
 }
 
@@ -517,6 +519,8 @@ async function confirmRestoreBackup() {
     setLogs(backup.logs); state.periods = backup.periods; cacheLogs(); cachePeriods();
     state.tracking = backup.tracking; cacheTracking(local);
     state.privateNotes = backup.privateNotes && typeof backup.privateNotes === 'object' && !Array.isArray(backup.privateNotes) ? backup.privateNotes : {}; cachePrivateNotes();
+    localStorage.setItem(dataCacheKey('sana-pregnancy-checklist'), JSON.stringify(backup.pregnancyChecklist || {}));
+    restorePregnancyChecklist();
     if (backup.preferences && !validateCycleSettings(Number(backup.preferences.cycleLength), Number(backup.preferences.periodLength), Number(backup.preferences.reminderDays))) { state.preferences = Object.assign(readPreferences(), backup.preferences); savePreferences(); }
     cancelRestoreBackup();
     await loadTrackerData(); showToast(t('backupImported'));
@@ -961,6 +965,7 @@ function applyLanguage(lang) {
   });
 
   document.querySelector('#languageValue').textContent = lang === 'kk' ? 'Қазақша' : 'Русский';
+  document.querySelectorAll('[data-profile-shortcut]').forEach(function (button) { button.setAttribute('aria-label', t('navProfile')); });
   renderLanguageChoices();
   renderPrivacyState();
   const locale = lang === 'kk' ? 'kk-KZ' : 'ru-RU';
@@ -1361,6 +1366,7 @@ async function apiRequest(path, options) {
 
 async function loadTrackerData() {
   const token = state.authToken;
+  restorePregnancyChecklist();
   state.privateNotes = readPrivateNotes(); state.preferences = readPreferences();
   await loadTrackingSettings();
   if (token !== state.authToken) return;
@@ -1924,6 +1930,7 @@ function setModal(modal, open, focusSelector) {
 }
 
 function resetOwnerView() {
+  restorePregnancyChecklist();
   setLogs(readLocalLogs()); state.periods = readLocalPeriods();
   state.privateNotes = readPrivateNotes(); state.preferences = readPreferences();
   state.tracking = readTrackingCache(); state.trackingOnline = false;
@@ -2295,12 +2302,13 @@ async function clearLocalData() {
     if (!canSaveLocally(error)) { showToast(t('saveFailed')); return; }
     // GitHub Pages has no backend, so local cleanup below is enough there.
   }
-  ['sana-logs', 'sana-periods', 'sana-notifications', 'sana-private-notes'].forEach(function (key) {
+  ['sana-logs', 'sana-periods', 'sana-notifications', 'sana-private-notes', 'sana-pregnancy-checklist'].forEach(function (key) {
     localStorage.removeItem(dataCacheKey(key));
   });
   state.logs.clear();
   state.periods = [];
   state.privateNotes = {};
+  restorePregnancyChecklist();
   localStorage.removeItem(trackingCacheKey());
   state.tracking = SanaTracking.normalize(null);
   if (!clearedOnServer) cacheTracking(true);
@@ -2423,6 +2431,86 @@ async function sendChatMessage(event) {
   }
 }
 
+function setPregnancyTab(tab) {
+  const allowed = ['my', 'hospitals', 'prepare'];
+  const selected = allowed.includes(tab) ? tab : 'my';
+  document.querySelectorAll('[data-pregnancy-tab]').forEach(function (button) {
+    const active = button.dataset.pregnancyTab === selected;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  allowed.forEach(function (name) {
+    const panel = document.querySelector('#pregnancyTab' + name.charAt(0).toUpperCase() + name.slice(1));
+    if (panel) panel.hidden = name !== selected;
+  });
+  localStorage.setItem('sana-pregnancy-tab', selected);
+}
+
+function readPregnancyChecklist() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(dataCacheKey('sana-pregnancy-checklist')) || '{}') || {}; } catch (error) { saved = {}; }
+  if (typeof saved !== 'object' || Array.isArray(saved)) return {};
+  return saved;
+}
+
+function restorePregnancyChecklist() {
+  const saved = readPregnancyChecklist();
+  document.querySelectorAll('[data-prep-check]').forEach(function (checkbox) {
+    checkbox.checked = saved[checkbox.dataset.prepCheck] === true;
+  });
+}
+
+Object.assign(copy.ru, {
+  hospitalAddress1: 'пр. Сейфуллина, 492', hospitalAddress2: 'ул. Жангельдина, 28/20',
+  hospitalAddress4: 'ул. Станкевича, 6/3', hospitalAddress5: 'ул. Кабдолова, 28',
+  hospitalAddressPerinatal: 'ул. Жубанова, 11', hospitalAddressCardio: 'ул. Басенова, 2',
+  pregnancyTabMy: 'Моя беременность', pregnancyTabHospitals: 'Роддома Алматы', pregnancyTabPrepare: 'Подготовка к родам',
+  hospitalsEyebrow: 'АЛМАТЫ', hospitalsHeading: 'Родильные дома и перинатальные центры',
+  hospitalsIntro: 'Контакты государственных учреждений. Перед поездкой уточните условия приёма и доступность услуг по телефону.',
+  publicMaternity: 'Государственный роддом', perinatalCenter: 'Перинатальный центр',
+  hospital1: 'Городской родильный дом №1', hospital2: 'Городской родильный дом №2',
+  hospital4: 'Городской родильный дом №4', hospital5: 'Городской родильный дом №5',
+  hospitalPerinatal: 'Городской перинатальный центр №1',
+  hospitalCardio: 'Центр перинатологии и детской кардиохирургии',
+  openMap: 'На карте', admissionPhone: 'Приёмное отделение: +7 (727) 268-00-50',
+  officialSite: 'Официальный сайт',
+  hospitalDisclaimer: 'Список не является рейтингом или медицинской рекомендацией. Телефоны и условия приёма могут меняться — уточняйте информацию напрямую в учреждении.',
+  prepareEyebrow: 'СПОКОЙНАЯ ПОДГОТОВКА', prepareHeading: 'Чек-лист перед родами',
+  prepareIntro: 'Отмечайте пункты по мере подготовки. Список можно изменить под рекомендации выбранного роддома.',
+  prepDocuments: 'Документы', prepId: 'Удостоверение личности',
+  prepExchange: 'Обменная карта и документы по беременности', prepTests: 'Результаты анализов и обследований',
+  prepMotherBag: 'Сумка для мамы', prepClothes: 'Удобная одежда и бельё',
+  prepHygiene: 'Средства личной гигиены', prepCharger: 'Телефон и зарядное устройство',
+  prepBabyBag: 'Для малыша', prepBabyClothes: 'Одежда для новорождённого',
+  prepDiapers: 'Подгузники и пелёнки', prepBlanket: 'Плед или конверт для выписки',
+  prepDisclaimer: 'Уточните у выбранного роддома, что именно нужно взять с собой: требования могут отличаться.'
+});
+Object.assign(copy.kk, {
+  hospitalAddress1: 'Сейфуллин даңғылы, 492', hospitalAddress2: 'Жангельдин көшесі, 28/20',
+  hospitalAddress4: 'Станкевич көшесі, 6/3', hospitalAddress5: 'Қабдолов көшесі, 28',
+  hospitalAddressPerinatal: 'Жұбанов көшесі, 11', hospitalAddressCardio: 'Басенов көшесі, 2',
+  pregnancyTabMy: 'Менің жүктілігім', pregnancyTabHospitals: 'Алматы перзентханалары', pregnancyTabPrepare: 'Босануға дайындық',
+  hospitalsEyebrow: 'АЛМАТЫ', hospitalsHeading: 'Перзентханалар мен перинаталдық орталықтар',
+  hospitalsIntro: 'Мемлекеттік мекемелердің байланыс деректері. Бармас бұрын қабылдау тәртібі мен қызметтерді телефон арқылы нақтылаңыз.',
+  publicMaternity: 'Мемлекеттік перзентхана', perinatalCenter: 'Перинаталдық орталық',
+  hospital1: '№1 қалалық перзентхана', hospital2: '№2 қалалық перзентхана',
+  hospital4: '№4 қалалық перзентхана', hospital5: '№5 қалалық перзентхана',
+  hospitalPerinatal: '№1 қалалық перинаталдық орталық',
+  hospitalCardio: 'Перинатология және балалар кардиохирургиясы орталығы',
+  openMap: 'Картадан көру', admissionPhone: 'Қабылдау бөлімі: +7 (727) 268-00-50',
+  officialSite: 'Ресми сайт',
+  hospitalDisclaimer: 'Бұл тізім рейтинг немесе медициналық кеңес емес. Телефондар мен қабылдау шарттары өзгеруі мүмкін — ақпаратты мекеменің өзінен нақтылаңыз.',
+  prepareEyebrow: 'САБЫРМЕН ДАЙЫНДАЛУ', prepareHeading: 'Босануға арналған чек-парақ',
+  prepareIntro: 'Дайын болған сайын тармақтарды белгілеңіз. Тізімді таңдаған перзентхананың талаптарына сай толықтыруға болады.',
+  prepDocuments: 'Құжаттар', prepId: 'Жеке куәлік',
+  prepExchange: 'Айырбастау картасы және жүктілікке қатысты құжаттар', prepTests: 'Талдаулар мен тексерулер нәтижелері',
+  prepMotherBag: 'Анаға арналған сөмке', prepClothes: 'Ыңғайлы киім мен іш киім',
+  prepHygiene: 'Жеке гигиена құралдары', prepCharger: 'Телефон және қуаттағыш',
+  prepBabyBag: 'Сәбиге арналған заттар', prepBabyClothes: 'Жаңа туған нәрестеге арналған киім',
+  prepDiapers: 'Жөргектер мен жаялықтар', prepBlanket: 'Шығаруға арналған көрпе немесе конверт',
+  prepDisclaimer: 'Таңдаған перзентханаңыздан өзіңізбен бірге нақты не алу керегін сұраңыз: талаптар әртүрлі болуы мүмкін.'
+});
+
 function bindEvents() {
   document.querySelectorAll('[data-demo-account]').forEach(function (button) {
     button.addEventListener('click', function () { selectDemoAccount(button.dataset.demoAccount); });
@@ -2437,6 +2525,18 @@ function bindEvents() {
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
+  document.querySelectorAll('[data-pregnancy-tab]').forEach(function (button) {
+    button.addEventListener('click', function () { setPregnancyTab(button.dataset.pregnancyTab); });
+  });
+  document.querySelectorAll('[data-prep-check]').forEach(function (checkbox) {
+    checkbox.addEventListener('change', function () {
+      const saved = {};
+      document.querySelectorAll('[data-prep-check]').forEach(function (item) { saved[item.dataset.prepCheck] = item.checked; });
+      localStorage.setItem(dataCacheKey('sana-pregnancy-checklist'), JSON.stringify(saved));
+    });
+  });
+  restorePregnancyChecklist();
+  setPregnancyTab(localStorage.getItem('sana-pregnancy-tab') || 'my');
   document.querySelector('#trackingModeButton').addEventListener('click', openPregnancyMode);
   document.querySelector('#calendarPregnancySettings').addEventListener('click', openPregnancyMode);
   document.querySelector('#activatePregnancy').addEventListener('click', activatePregnancyMode);
@@ -2849,7 +2949,6 @@ Object.assign(copy.kk, {
   document.querySelectorAll('.lang, [data-language-choice]').forEach(function (button) {
     button.addEventListener('click', renderBabySize);
   });
-  document.querySelector('#profileLanguageButton').addEventListener('click', renderBabySize);
 })();
 /* ВСТАВИТЬ в самый конец app.js (после baby-size.js) */
 
@@ -2977,5 +3076,4 @@ Object.assign(copy.kk, {
   document.querySelectorAll('.lang, [data-language-choice]').forEach(function (button) {
     button.addEventListener('click', renderWeekInfo);
   });
-  document.querySelector('#profileLanguageButton').addEventListener('click', renderWeekInfo);
 })();

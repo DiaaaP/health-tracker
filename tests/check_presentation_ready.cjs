@@ -34,10 +34,15 @@ async function main(){
   storage.set('sana-logs:user:1','[{"entry_date":"2026-10-02","notes":"Owner 1"}]');
   assert.equal(run('readLocalLogs()[0].notes'),'Owner 1');
   storage.set('sana-user-id','2');assert.equal(run('readLocalLogs().length'),0);
+  storage.set('sana-pregnancy-checklist:user:1','{"id":true}');
+  storage.set('sana-user-id','1');
+  assert.equal(run('readPregnancyChecklist().id'),true);
+  storage.set('sana-user-id','2');
+  assert.equal(run('readPregnancyChecklist().id'),undefined);
   storage.delete('sana-auth-token');storage.delete('sana-user-id');
   assert.equal(run('readLocalLogs()[0].notes'),'Guest');
 
-  const backup = run(`({format:'sana-backup',version:2,logs:[{entry_date:dateKey(today),mood:'happy',energy:'high',symptoms:['none'],notes:'Restored'}],periods:[],tracking:{mode:'cycle'}})`);
+  const backup = run(`({format:'sana-backup',version:2,logs:[{entry_date:dateKey(today),mood:'happy',energy:'high',symptoms:['none'],notes:'Restored'}],periods:[],tracking:{mode:'cycle'},pregnancyChecklist:{id:true}})`);
   context.backupText=JSON.stringify(backup);
   let requests=0;
   context.request=async()=>{requests++;throw new Error('Disconnected');};
@@ -54,6 +59,7 @@ async function main(){
   assert.equal(requests,2);assert.equal(run('state.logs.size'),1);
   assert.equal(node('#restoreBackupModal').hidden,true);
   assert.equal(node('#confirmRestore').disabled,false);
+  assert.equal(run('readPregnancyChecklist().id'),true);
   assert.throws(()=>run("validateBackup({format:'sana-backup',version:99,logs:[],periods:[]})"));
 
   window.location.hostname='diaaap.github.io';

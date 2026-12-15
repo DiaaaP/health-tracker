@@ -1361,7 +1361,7 @@ function setLogs(logs) {
   });
 }
 
-async // ЗАПРОСЫ К BACKEND: отправляет HTTP-запросы к API и обрабатывает ответы сервера.
+// ЗАПРОСЫ К BACKEND: отправляет HTTP-запросы к API и обрабатывает ответы сервера.
 async function apiRequest(path, options) {
   const requestOptions = Object.assign({}, options || {});
   const headers = new Headers(requestOptions.headers || {});
@@ -1988,7 +1988,7 @@ async function handleAuthSuccess(result, message, modal, form) {
   }, 900);
 }
 
-async // РЕГИСТРАЦИЯ: отправляет введённые пользователем данные для создания аккаунта.
+// РЕГИСТРАЦИЯ: отправляет введённые пользователем данные для создания аккаунта.
 async function register(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -2025,7 +2025,7 @@ async function register(event) {
   }
 }
 
-async // ВХОД В АККАУНТ: отправляет данные авторизации и обрабатывает результат сервера.
+// ВХОД В АККАУНТ: отправляет данные авторизации и обрабатывает результат сервера.
 async function login(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -2390,7 +2390,7 @@ async function checkOllama() {
   }
 }
 
-async // ОТПРАВКА СООБЩЕНИЯ: передаёт текст пользователя AI-сервису и отображает ответ.
+// ОТПРАВКА СООБЩЕНИЯ: передаёт текст пользователя AI-сервису и отображает ответ.
 async function sendChatMessage(event) {
   event.preventDefault();
   const input = document.querySelector('#chatInput');

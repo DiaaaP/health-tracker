@@ -62,6 +62,7 @@ body {
 button, textarea {
   font: inherit;
 }
+/* ФОНОВЫЕ ЭЛЕМЕНТЫ: декоративные элементы за содержимым страницы. */
 .ambient {
   position: fixed; border-radius: 50%; filter: blur(12px); pointer-events: none; opacity: .65;
 }
@@ -71,12 +72,14 @@ button, textarea {
 .ambient-two {
   width: 360px; height: 360px; background: #efe0f7; bottom: -180px; left: 7%;
 }
+/* ОБЩИЙ МАКЕТ: объединяет боковое меню и рабочую область. */
 .app-shell {
   width: min(1440px,calc(100% - 40px)); min-height: calc(100vh - 40px); margin: 20px auto;
   background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.85);
   box-shadow: 0 24px 80px rgba(55,24,72,.13); border-radius: 30px; backdrop-filter: blur(24px);
   display: grid; grid-template-columns: 220px 1fr; position: relative; overflow: hidden;
 }
+/* БОКОВОЕ МЕНЮ: оформление навигации и логотипа. */
 .side-rail {
   padding: 30px 22px; display: flex; flex-direction: column; border-right: 1px solid var(--line);
   background: rgba(255,255,255,.45);
@@ -133,6 +136,7 @@ button, textarea {
 .privacy-note p {
   margin: 0;
 }
+/* РАБОЧАЯ ОБЛАСТЬ: задаёт расположение основного содержимого и верхней панели. */
 .workspace {
   padding: 28px 36px 42px; min-width: 0;
 }
@@ -186,6 +190,7 @@ button, textarea {
     opacity: 0; transform: translateY(4px);
   }
 }
+/* КАРТОЧКИ ГЛАВНОЙ: сетка с информацией о цикле и ежедневными отметками. */
 .dashboard-grid {
   display: grid; grid-template-columns: minmax(0,1.45fr) minmax(330px,.78fr); gap: 18px;
   grid-template-areas:
@@ -464,6 +469,7 @@ button, textarea {
 .home-calendar-legend i {
   width: 8px; height: 8px;
 }
+/* КАЛЕНДАРЬ: расположение календарной сетки и сводки выбранного дня. */
 .calendar-layout {
   display: grid; grid-template-columns: minmax(0,1.5fr) minmax(260px,.65fr); gap: 18px;
 }
@@ -730,6 +736,7 @@ button, textarea {
 .note-icon .ui-icon {
   width: 28px; height: 28px;
 }
+/* ПРОФИЛЬ: расположение карточек настроек и приватности. */
 .profile-layout {
   max-width: 850px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px;
 }
@@ -787,6 +794,7 @@ button, textarea {
 .medical-note {
   grid-column: 1/-1; color: var(--muted); font-size: .76rem; line-height: 1.5; margin: 2px 5px;
 }
+/* ДНЕВНИК: оформление формы для настроения, симптомов и заметок. */
 .logger {
   max-width: 900px; margin: auto; padding: 28px;
 }
@@ -848,6 +856,7 @@ button, textarea {
 .form-section textarea:focus {
   border-color: var(--plum); box-shadow: 0 0 0 3px rgba(59,24,95,.1);
 }
+/* AI-ЧАТ: оформление сообщений, статуса подключения и поля отправки. */
 .ai-chat {
   max-width: 900px; margin: 0 auto; padding: 28px;
 }
@@ -906,6 +915,7 @@ button, textarea {
 .chat-form .primary-button {
   min-height: 52px;
 }
+/* МОБИЛЬНОЕ МЕНЮ: нижняя панель навигации на небольших экранах. */
 .bottom-nav {
   display: none;
 }

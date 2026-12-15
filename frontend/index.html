@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./styles.css?v=32" />
 </head>
 <body>
+  <!-- SPRITE ИКОНОК: здесь хранятся SVG-иконки, которые повторно используются в интерфейсе. -->
   <svg class="icon-sprite" aria-hidden="true">
     <symbol id="icon-pregnancy" viewBox="0 0 24 24"><circle cx="10" cy="4" r="2"/><path d="M8 21v-6l-1.5-3a3.3 3.3 0 0 1 5.7-3.3L14 11c3 0 5 2.2 5 5h-6v5M8 10l3 4h4"/></symbol>
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
@@ -41,7 +42,9 @@
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
+  <!-- ОСНОВНАЯ ОБОЛОЧКА: объединяет боковую навигацию и рабочую область приложения. -->
   <div class="app-shell">
+    <!-- БОКОВАЯ НАВИГАЦИЯ: кнопки перехода на главную, календарь, историю, аналитику, чат и профиль. -->
     <aside class="side-rail" aria-label="Негізгі навигация">
       <button class="brand" id="brandProfileButton" type="button" data-view="profile" data-profile-shortcut aria-label="Профиль">
         <span class="brand-mark" aria-hidden="true"><svg class="ui-icon brand-icon"><use href="#icon-brand"></use></svg></span>
@@ -59,7 +62,9 @@
       <button class="privacy-note" id="sideProfileButton" type="button" data-view="profile" data-profile-shortcut aria-label="Профиль"><span class="side-profile-avatar" id="sideProfileAvatar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-user"></use></svg></span><span class="side-profile-details"><b id="sideProfileName">Қонақ</b><span data-i18n="privacyShort">Деректер осы құрылғыда сақталады</span></span></button>
     </aside>
 
+    <!-- РАБОЧАЯ ОБЛАСТЬ: верхняя панель и содержимое выбранного раздела сайта. -->
     <main class="workspace">
+      <!-- ВЕРХНЯЯ ПАНЕЛЬ: показывает название текущего раздела, переключатель языка и кнопку профиля. -->
       <header class="topbar">
         <div>
           <p class="eyebrow" id="todayLabel">Бүгін • 15 қыркүйек</p>
@@ -89,6 +94,7 @@
         <p data-i18n="privacyScreenNote">Данные на экране скрыты. Это защита от посторонних взглядов: записи не удаляются и не шифруются.</p>
         <button class="secondary-button" id="showPrivateData" type="button" data-i18n="privacyShowData">Показать данные на экране</button>
       </div>
+      <!-- ГЛАВНАЯ: краткая сводка цикла, мини-календарь, самочувствие и советы. -->
       <section class="view active" id="homeView" data-view-panel="home">
         <div class="tracking-banner" id="trackingBanner"><div><span class="eyebrow" id="trackingModeLabel"></span><p id="trackingModeDescription"></p></div><button class="text-button" id="trackingModeButton" type="button" data-i18n="changeTrackingMode">Сменить режим</button></div>
         <div class="dashboard-grid">
@@ -160,6 +166,7 @@
         </div>
       </section>
 
+      <!-- КАЛЕНДАРЬ: отображает дни цикла, прогнозы, выбранную дату и заметки. -->
       <section class="view" id="calendarView" data-view-panel="calendar">
         <div class="tracking-banner" id="calendarModeNotice" hidden><div><strong data-i18n="pregnancyCalendar">Календарь беременности</strong><p data-i18n="periodsPaused">Прогнозы и отметки менструации приостановлены. Дневник самочувствия доступен.</p></div><button class="text-button" id="calendarPregnancySettings" type="button" data-i18n="pregnancySettings">Настройки беременности</button></div>
         <div class="calendar-layout">
@@ -188,6 +195,7 @@
         </div>
       </section>
 
+      <!-- ИСТОРИЯ ЦИКЛА: показывает сохранённые периоды и статистику прошлых циклов. -->
       <section class="view" id="historyView" data-view-panel="history">
         <div class="history-page">
           <div class="history-intro">
@@ -208,6 +216,7 @@
         </div>
       </section>
 
+      <!-- АНАЛИТИКА: сводные показатели и диаграммы по записям пользователя. -->
       <section class="view" id="insightsView" data-view-panel="insights">
         <div class="insights-grid">
           <article class="surface insight-lead"><p class="eyebrow" data-i18n="cycleAnalysis">Цикл талдауы</p><h2 id="insightTitle">Недостаточно данных</h2><p id="insightSummary">Добавьте минимум два начала цикла для персональной аналитики.</p><div class="stat-pair insight-stats"><div><strong id="insightAverageCycle">—</strong><span data-i18n="avgDays">орташа күн</span></div><div><strong id="insightAveragePeriod">—</strong><span data-i18n="avgPeriod">етеккір күні</span></div><div><strong id="insightShortestCycle">—</strong><span data-i18n="shortestCycle">Короткий цикл</span></div><div><strong id="insightLongestCycle">—</strong><span data-i18n="longestCycle">Длинный цикл</span></div></div>
@@ -237,6 +246,7 @@
         </div>
       </section>
 
+      <!-- ПРОФИЛЬ: настройки аккаунта, приватности, языка и данных дневника. -->
       <section class="view" id="profileView" data-view-panel="profile">
         <div class="profile-layout">
           <article class="surface profile-card"><div class="profile-hero"><div class="profile-avatar" id="profileAvatar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-user"></use></svg></div><div><p class="eyebrow" data-i18n="yourProfile">Сіздің профиліңіз</p><h2 id="profileName">Қонақ</h2><p data-i18n="cycleMode">Циклді бақылау режимі</p></div></div><div class="settings-list"><button data-open-register type="button"><svg class="ui-icon setting-icon"><use href="#icon-plus"></use></svg><div><b data-i18n="createAccount">Аккаунт құру</b><small data-i18n="createAccountShort">Деректеріңізді тіркеңіз</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button><button data-open-login type="button"><svg class="ui-icon setting-icon"><use href="#icon-login"></use></svg><div><b data-i18n="loginAccount">Аккаунтқа кіру</b><small data-i18n="loginAccountShort">Email және құпиясөз арқылы</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button><button id="logoutButton" type="button" hidden><svg class="ui-icon setting-icon"><use href="#icon-login"></use></svg><div><b data-i18n="logoutAccount">Аккаунттан шығу</b><small data-i18n="logoutAccountShort">Қонақ режиміне өту</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button><button id="cycleSettingsButton" type="button"><svg class="ui-icon setting-icon"><use href="#icon-cycle"></use></svg><div><b data-i18n="cycleSettings">Настройки цикла</b><small id="cycleSettingsValue">28 / 5</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button><button id="pregnancyButton" type="button"><svg class="ui-icon setting-icon" aria-hidden="true"><use href="#icon-pregnancy"></use></svg><div><b data-i18n="pregnancyMode">Беременность</b><small data-i18n="pregnancyModeShort">Расчёт срока и даты родов</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button><button id="notificationsButton" type="button"><svg class="ui-icon setting-icon"><use href="#icon-bell"></use></svg><div><b data-i18n="notifications">Хабарламалар</b><small id="notificationsValue" data-i18n="notificationsOff">Өшірулі</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button><button id="profileLanguageButton" type="button"><svg class="ui-icon setting-icon"><use href="#icon-language"></use></svg><div><b data-i18n="language">Тіл</b><small id="languageValue">Қазақша</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button><button id="privacyButton" type="button"><svg class="ui-icon setting-icon"><use href="#icon-shield"></use></svg><div><b data-i18n="privacy">Құпиялылық</b><small data-i18n="privacyAction">Экрандағы деректерді жасыру</small></div><svg class="ui-icon setting-chevron"><use href="#icon-chevron"></use></svg></button></div></article>
@@ -255,6 +265,7 @@
         </div>
       </section>
 
+      <!-- AI-ЧАТ: интерфейс для отправки сообщений и отображения ответов помощника. -->
       <section class="view" id="chatView" data-view-panel="chat">
         <article class="surface ai-chat">
           <div class="chat-head"><div><p class="eyebrow" data-i18n="aiAssistant">AI көмекші</p><h2>Sana AI</h2><p data-i18n="aiDisclaimer">Жалпы ақпарат береді және дәрігерді алмастырмайды.</p></div><span class="ollama-status" id="ollamaStatus" data-i18n="ollamaChecking">Ollama тексерілуде</span></div>
@@ -266,6 +277,7 @@
         </article>
       </section>
 
+      <!-- ДНЕВНАЯ ЗАПИСЬ: форма для отметки настроения, симптомов, энергии и заметок. -->
       <section class="view" id="logView" data-view-panel="log">
         <article class="surface logger">
           <div class="logger-head"><button class="icon-button" data-go="home" type="button" aria-label="Жабу"><svg class="ui-icon"><use href="#icon-close"></use></svg></button><div><p class="eyebrow" data-i18n="dailyLog">Күнделікті журнал</p><h2 data-i18n="howFeelToday">Бүгін өзіңізді қалай сезінесіз?</h2></div><span class="date-chip" id="loggerDate">15 қыркүйек</span></div>
@@ -277,6 +289,7 @@
           <button class="primary-button full large" id="saveLog" type="button" data-i18n="saveToday">Бүгінгіні сақтау</button>
         </article>
       </section>
+      <!-- БЕРЕМЕННОСТЬ: расчёт срока, информация по неделям, список роддомов и чек-лист подготовки. -->
       <section class="view" id="pregnancyView" data-view-panel="pregnancy" aria-labelledby="pregnancyTitle">
       <div class="pregnancy-page">
         <div class="pregnancy-hero">
@@ -490,6 +503,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Сақталды</div>
+  <!-- СКРИПТЫ: сначала подключается логика расчётов дат, затем основная логика интерфейса. -->
   <script src="./tracking.js?v=1"></script>
   <script src="./app.js?v=32"></script>
 </body>

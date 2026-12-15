@@ -382,6 +382,7 @@ Object.assign(copy.kk, {
   pregnancyRemaining: '40 аптаға дейін шамамен {weeks} апта.', trimester: '{number}-триместр'
 });
 
+// ИСТОРИЯ ЧАТА: загружает сохранённые сообщения пользователя.
 async function loadChatHistory() {
   const token = state.authToken;
   state.chatMessages = [];
@@ -414,6 +415,7 @@ async function clearChatHistory() {
   renderChat();
 }
 
+// ЭКСПОРТ ДНЕВНИКА: подготавливает данные дневника для скачивания.
 async function exportDiary() {
   try {
     const headers = {};
@@ -441,6 +443,7 @@ function downloadBlob(blob, filename) {
   setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 }
 
+// РЕЗЕРВНАЯ КОПИЯ: создаёт файл с данными для последующего восстановления.
 async function exportBackup() {
   let records;
   try { records = await apiRequest('/api/backup'); }
@@ -484,6 +487,7 @@ function validateBackup(backup) {
   return backup;
 }
 
+// ИМПОРТ РЕЗЕРВНОЙ КОПИИ: проверяет выбранный файл и загружает данные из него.
 async function importBackup(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -528,6 +532,7 @@ async function confirmRestoreBackup() {
   finally { button.disabled = false; document.querySelector('#cancelRestore').disabled = false; }
 }
 
+// ЛОКАЛЬНЫЙ КЭШ РЕЖИМА: формирует ключи и сохраняет настройки отслеживания в браузере.
 function trackingCacheKey() {
   const id = localStorage.getItem('sana-user-id');
   return 'sana-tracking:' + (state.authToken ? 'user:' + (id || 'unknown') : 'guest');
@@ -545,6 +550,7 @@ function cacheTracking(pending) {
 function isPregnancyMode() { return state.tracking.mode === 'pregnancy'; }
 function isPregnancyDate(key) { return isPregnancyMode() && key >= state.tracking.last_period_date && key <= SanaTracking.add(state.tracking.last_period_date, 280); }
 
+// НАСТРОЙКИ ОТСЛЕЖИВАНИЯ: загружает текущий режим — цикл или беременность.
 async function loadTrackingSettings() {
   const token = state.authToken;
   state.trackingOnline = false;
@@ -592,6 +598,7 @@ function pregnancyInputError() {
   return '';
 }
 
+// ВКЛЮЧЕНИЕ РЕЖИМА БЕРЕМЕННОСТИ: проверяет данные и сохраняет выбранный режим.
 async function activatePregnancyMode() {
   const message = document.querySelector('#trackingMessage');
   const error = pregnancyInputError() || (!isPregnancyMode() && !document.querySelector('#pregnancyConfirmed').checked ? t('confirmPregnancyFirst') : '');
@@ -616,6 +623,7 @@ async function finishPregnancyMode() {
 
 function ageText(details) { return t('ageShort').replace('{weeks}', details.weeks).replace('{days}', details.days); }
 
+// ОТОБРАЖЕНИЕ РЕЖИМА: обновляет интерфейс в зависимости от режима цикла или беременности.
 function renderTrackingUI() {
   const pregnant = isPregnancyMode();
   const details = pregnant ? SanaTracking.pregnancy(state.tracking.last_period_date, dateKey(today)) : null;
@@ -701,6 +709,7 @@ async function goToToday() {
   await loadCalendarForecast(); renderForecastSummary(); updateSelectedDate(); renderCalendar();
 }
 
+// ПЕРЕВОДЫ: возвращает текст на выбранном пользователем языке по ключу.
 function t(key) {
   return copy[state.lang][key] || key;
 }
@@ -762,6 +771,7 @@ function keysBetween(start, end) {
   return keys;
 }
 
+// ЛОКАЛЬНЫЙ ПРОГНОЗ: рассчитывает календарные даты на стороне браузера, если серверные данные недоступны.
 function buildLocalCalendarForecast(year, month) {
   const monthStart = new Date(year, month, 1);
   const monthEnd = new Date(year, month + 1, 0);
@@ -902,6 +912,7 @@ function showToast(message) {
   }, 2100);
 }
 
+// НАВИГАЦИЯ САЙТА: переключает видимые разделы и отмечает активный пункт меню.
 function setView(view) {
   const enteringPregnancy = view === 'pregnancy' && state.view !== 'pregnancy';
   state.view = view;
@@ -948,6 +959,7 @@ function applyProfileName() {
   });
 }
 
+// СМЕНА ЯЗЫКА: обновляет подписи интерфейса на русском или казахском языке.
 function applyLanguage(lang) {
   state.lang = lang;
   localStorage.setItem('sana-lang', lang);
@@ -1064,6 +1076,7 @@ function renderForecastSummary() {
   renderTrackingUI();
 }
 
+// КАЛЕНДАРЬ: создаёт сетку дат и отображает менструацию, прогнозы и выбранный день.
 function renderCalendar() {
   document.querySelector('#monthTitle').textContent = months[state.lang][state.shownMonth] + ' ' + state.shownYear;
   const grid = document.querySelector('#calendarGrid');
@@ -1128,6 +1141,7 @@ function renderCalendar() {
   renderTrackingUI();
 }
 
+// МИНИ-КАЛЕНДАРЬ: отображает компактную версию календаря на главной странице.
 function renderHomeCalendar(week) {
   const grid = document.querySelector('#homeCalendarGrid');
   if (!grid) return;
@@ -1347,6 +1361,7 @@ function setLogs(logs) {
   });
 }
 
+async // ЗАПРОСЫ К BACKEND: отправляет HTTP-запросы к API и обрабатывает ответы сервера.
 async function apiRequest(path, options) {
   const requestOptions = Object.assign({}, options || {});
   const headers = new Headers(requestOptions.headers || {});
@@ -1364,6 +1379,7 @@ async function apiRequest(path, options) {
   return data;
 }
 
+// ДАННЫЕ ТРЕКЕРА: получает записи и настройки пользователя, затем обновляет календарь и аналитику.
 async function loadTrackerData() {
   const token = state.authToken;
   restorePregnancyChecklist();
@@ -1445,6 +1461,7 @@ function cleanedName(value) {
   return value.trim().replace(/\s+/g, ' ');
 }
 
+// ПРОВЕРКА ДАННЫХ: проверяет корректность данных аккаунта перед отправкой на сервер.
 function validateAccount(name, email, password, requireName) {
   if (requireName && (name.length < 2 || name.length > 60)) return t('invalidName');
   if (!emailPattern.test(email) || email.length > 254) return t('invalidEmail');
@@ -1583,6 +1600,7 @@ function renderServerSummary() {
   if (isPregnancyMode()) note.textContent = t('periodsPaused');
 }
 
+// СОХРАНЕНИЕ ДНЕВНОЙ ЗАПИСИ: отправляет на сохранение настроение, симптомы, энергию и заметки.
 async function saveLog() {
   const button = document.querySelector('#saveLog');
   if (button.disabled) return;
@@ -1716,6 +1734,7 @@ async function deleteEditedPeriod() {
 }
 
 
+// ИСТОРИЯ ЦИКЛОВ: формирует список сохранённых циклов пользователя.
 function renderFullCycleHistory() {
   const container = document.querySelector('#fullPeriodHistory');
   if (!container) return;
@@ -1800,6 +1819,7 @@ function renderPeriodHistory() {
   });
 }
 
+// ГРАФИКИ: обновляет визуальные диаграммы на основе данных дневника.
 function renderCharts() {
   document.querySelector('#savedEntriesCount').textContent = state.logs.size;
   renderWeeklyChart();
@@ -1968,6 +1988,7 @@ async function handleAuthSuccess(result, message, modal, form) {
   }, 900);
 }
 
+async // РЕГИСТРАЦИЯ: отправляет введённые пользователем данные для создания аккаунта.
 async function register(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -2004,6 +2025,7 @@ async function register(event) {
   }
 }
 
+async // ВХОД В АККАУНТ: отправляет данные авторизации и обрабатывает результат сервера.
 async function login(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -2105,6 +2127,7 @@ Object.assign(copy.kk, {
   cycleSettingsPaused: 'Жүктілік кезінде етеккір баптаулары мен болжамдары уақытша тоқтатылған. Сақталған мәндер қалады; оларды циклді бақылауға оралғаннан кейін өзгертуге болады.'
 });
 
+// ПРИВАТНОСТЬ: переключает скрытие или отображение личных данных на экране.
 function togglePrivacy() {
   const enabled = document.body.classList.toggle('privacy-mode');
   renderPrivacyState();
@@ -2129,6 +2152,7 @@ function renderLanguageChoices() {
   });
 }
 
+// ВЫБОР ЯЗЫКА: открывает окно, в котором пользователь выбирает русский или казахский.
 function openLanguageDialog() {
   renderLanguageChoices();
   setModal(document.querySelector('#languageModal'), true, '[data-language-choice][data-lang="' + state.lang + '"]');
@@ -2214,6 +2238,7 @@ function preparePregnancyView() {
   if (input.value) document.querySelector('#calculatePregnancy').click();
 }
 
+// РАСЧЁТ БЕРЕМЕННОСТИ: рассчитывает примерный срок и предполагаемую дату родов по введённой дате.
 function calculatePregnancy() {
   const input = document.querySelector('#pregnancyLastPeriod');
   const result = document.querySelector('#pregnancyResult');
@@ -2321,6 +2346,7 @@ async function clearLocalData() {
   showToast(t('cleared'));
 }
 
+// ОТОБРАЖЕНИЕ ЧАТА: выводит сообщения в окне AI-чата.
 function renderChat() {
   const container = document.querySelector('#chatMessages');
   if (!state.chatMessages.length) {
@@ -2364,6 +2390,7 @@ async function checkOllama() {
   }
 }
 
+async // ОТПРАВКА СООБЩЕНИЯ: передаёт текст пользователя AI-сервису и отображает ответ.
 async function sendChatMessage(event) {
   event.preventDefault();
   const input = document.querySelector('#chatInput');
@@ -2431,6 +2458,7 @@ async function sendChatMessage(event) {
   }
 }
 
+// ВКЛАДКИ БЕРЕМЕННОСТИ: переключает вкладки с информацией, роддомами и подготовкой.
 function setPregnancyTab(tab) {
   const allowed = ['my', 'hospitals', 'prepare'];
   const selected = allowed.includes(tab) ? tab : 'my';
@@ -2511,6 +2539,7 @@ Object.assign(copy.kk, {
   prepDisclaimer: 'Таңдаған перзентханаңыздан өзіңізбен бірге нақты не алу керегін сұраңыз: талаптар әртүрлі болуы мүмкін.'
 });
 
+// ОБРАБОТЧИКИ СОБЫТИЙ: связывает кнопки, формы и переключатели с функциями приложения.
 function bindEvents() {
   document.querySelectorAll('[data-demo-account]').forEach(function (button) {
     button.addEventListener('click', function () { selectDemoAccount(button.dataset.demoAccount); });
@@ -2765,6 +2794,7 @@ function bindEvents() {
   document.querySelector('#skipOnboarding').addEventListener('click', function () { closeOnboarding(false); });
 }
 
+// ЗАПУСК ПРИЛОЖЕНИЯ: выполняет начальную настройку, проверяет пользователя и загружает данные.
 async function init() {
   await loadBackendInfo();
   bindEvents();

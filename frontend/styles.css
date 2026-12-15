@@ -47,6 +47,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--violet); ou
 [hidden] {
   display: none !important;
 }
+/* ИКОНКИ: общие правила отображения SVG-иконок. */
 .icon-sprite {
   position: absolute; width: 0; height: 0; overflow: hidden;
 }
@@ -173,6 +174,7 @@ button, textarea {
   border: 0; background: linear-gradient(145deg,#7d4ba3,#3b185f); color: #fff; font-weight: 800;
   cursor: pointer;
 }
+/* ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ: обычные разделы скрыты, активный раздел отображается. */
 .view {
   display: none;
 }
@@ -421,6 +423,7 @@ button, textarea {
 .mini-chart small {
   font-size: .62rem; color: var(--muted);
 }
+/* МИНИ-КАЛЕНДАРЬ НА ГЛАВНОЙ: сетка дней и подписи дней недели. */
 .home-weekdays, .home-calendar-grid {
   display: grid; grid-template-columns: repeat(7,1fr); gap: 5px;
 }
@@ -605,6 +608,7 @@ button, textarea {
 .period-history-item span { display: flex; flex-direction: column; gap: 2px; }
 .period-history-item small, .period-history-empty { color: var(--muted); font-size: .72rem; }
 .period-flow { padding: 4px 7px; border-radius: 999px; background: #efdfef; color: #7d235a; font-size: .66rem; }
+/* АНАЛИТИКА: расположение статистики и графиков. */
 .insights-grid {
   display: grid; grid-template-columns: .8fr 1.4fr; gap: 18px;
 }
@@ -905,6 +909,7 @@ button, textarea {
 .bottom-nav {
   display: none;
 }
+/* МОДАЛЬНЫЕ ОКНА: затемнение фона и расположение диалоговых окон поверх страницы. */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px;
   background: rgba(25,12,34,.55); backdrop-filter: blur(8px);
@@ -1370,6 +1375,7 @@ button, textarea {
   color: #914f76;
 }
 
+/* АДАПТИВНОСТЬ: ниже задаются изменения макета для экранов меньшего размера. */
 @media (max-width: 900px) {
   .calendar-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1445,7 +1451,8 @@ button, textarea {
   width: 100%;
 }
 
-#pregnancyView .pregnancy-page {
+#pregnancyView /* РЕЖИМ БЕРЕМЕННОСТИ: оформление карточек срока, недель, фруктового размера малыша и вкладок. */
+.pregnancy-page {
   width: 100%;
   max-width: 1050px;
   margin: 0 auto;
@@ -1925,6 +1932,7 @@ button, textarea {
 
 
 /* Full cycle history page */
+/* ИСТОРИЯ ЦИКЛА: карточки и список предыдущих периодов. */
 .history-page { display: grid; gap: 18px; }
 .history-intro { padding: 8px 2px 4px; }
 .history-intro h2 { margin: 7px 0; font: 700 clamp(1.5rem,2.5vw,2rem) Georgia,serif; color: var(--ink); }
